@@ -1,6 +1,6 @@
 #!/bin/bash
 # PreToolUse hook: block `gh pr create` in Gradle repos until the Sonar check
-# has run for the current HEAD (sonar-mark.sh records it).
+# has run for the current HEAD (scripts/sonar_run.py records it).
 
 input=$(cat)
 command=$(echo "$input" | jq -r '.tool_input.command // ""')
@@ -23,10 +23,8 @@ marker="$HOME/.claude/state/sonar-checked/$(echo -n "$root" | shasum | cut -c1-1
 
 cat >&2 <<EOF
 BLOCKED: Sonar check has not run for HEAD ($head_sha) in $root.
-Before this PR opens, and before the java-pr-gate checks:
-1. Run analyze_code_snippet (sonarqube-local MCP) on each Java file this branch adds or changes. Pass the repo-relative filePath, language java, scope MAIN or TEST, the repo's projectKey. Ignore S1598.
-2. Fix each finding on your lines, or say why you skipped it.
-3. Run: ~/.claude/hooks/sonar-mark.sh $root
-4. Retry gh pr create. A new commit means running the check again.
+Run the java-pr-gate skill before this PR opens. Its steps 1 to 4 run the Sonar check, and step 5 is the review pass.
+After an MCP-run check, record it: python3 ~/.claude/scripts/sonar_run.py --mark $root
+A full fallback run records it by itself. A new commit needs a new record. Then retry gh pr create.
 EOF
 exit 2

@@ -80,8 +80,6 @@ These labels are fragments by design. A readability grader flagging these labels
 
 ---
 
----
-
 # Links
 
 **Principle.** A design doc records a decision at one point in time, so it links as little as possible. Each link it keeps points at a pinned version, not a path that changes. Living docs, like references, READMEs, and guides, do the opposite. They link each other by path, so a broken link forces an update. They link a design doc only by a pinned version, or they copy the fact in.

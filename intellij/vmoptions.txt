@@ -17,5 +17,4 @@
 -Dide.no.platform.update=true
 -Dide.usages.page.size=99999
 -Dide.managed.by.toolbox=/Applications/JetBrains Toolbox.app/Contents/MacOS/jetbrains-toolbox
--Dtoolbox.notification.token=b386a54c-5913-4843-b8c1-7ac47f9a5248
 -Dtoolbox.notification.portFile=/Users/krvij/Library/Caches/JetBrains/Toolbox/ports/32703951-e40e-49ac-a9f0-34c9b811bf78.port

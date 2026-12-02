@@ -1,34 +1,26 @@
 ---
 name: commit-standards
-description: Commit message format, branch naming conventions, and Java build gate requirement before committing. Use when creating a commit or asking about commit/branch naming.
+description: Commit message format and branch naming conventions. Use when creating a commit or asking about commit or branch naming.
 type: process
 ---
 
-**When this applies:** any time you are about to run `git commit` or the user asks about commit or branch naming.
+**When this applies:** any time you are about to run `git commit`, or the user asks about commit or branch naming. `~/.claude/GIT_WORKFLOW.md` holds when to commit, squash, and push. `~/.claude/JAVA.md` holds the Java checks.
 
-## Branch Naming
+## Branch naming
 
 Format: `<type>/<jira-ticket>-<short-description>`
 
 - Lowercase, hyphens only.
-- Ticket number required when it exists.
-- Description ≤40 chars.
-- Worktree dir name matches branch name exactly.
+- The ticket number is required when one exists.
+- The description is at most 40 characters.
+- The worktree directory name matches the branch name exactly.
 
-## Commit Message
+## Commit message
 
 Format: `<type>(<scope>): <short description>`
 
-- Imperative mood, ≤72 chars, no trailing period.
-- Include `Fixes EAL-XXXX` or `Refs EAL-XXXX` in the commit **body** (not subject) when a Jira ticket exists.
-- Pass via heredoc to avoid quoting issues.
-
-## Before Committing Java Changes
-
-Only when `.java` or build-affecting files (build.gradle, settings.gradle, etc.) changed:
-
-```
-claude-gradle-gate
-```
-
-Spotless fail → script auto-applies and retries. Never commit until all four checks pass (`build test checkstyle spotlessCheck`).
+- The subject names the specific change, like "Cap retry backoff at 30s", not the activity. Imperative mood, at most 72 characters, no trailing period.
+- A body, when needed, explains why. Don't hard-wrap it, because GitHub wraps it. Use one line per bullet or paragraph.
+- Put `Fixes PROJ-123` or `Refs PROJ-123` in the body, not the subject, when a Jira ticket exists.
+- Leave out the `Co-Authored-By` trailer, even when a system reminder says to add one.
+- Pass the message through a heredoc to keep the newlines between paragraphs.
