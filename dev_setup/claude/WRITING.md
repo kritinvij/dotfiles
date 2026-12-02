@@ -1,16 +1,10 @@
 # Writing Style
 
-This file covers all text output: this chat, Slack, GitHub, code comments, commit messages, Jira, Confluence, design docs, and email. The `[Confidence: 0.XX]` line is the one exception. It stays chat-only and unstyled (see Interaction Style in CLAUDE.md).
+This file covers text for anyone other than the user: Slack, GitHub PR text and review replies, Jira, Confluence, design docs, Google Docs, and email. The `ship-writing` skill reads it, and every such draft goes through that skill, a short Slack reply included. Chat replies to the user follow CLAUDE.md instead. Commit messages follow the `commit-standards` skill.
 
 A repo's own style guide or doc-lint wins where it is stricter or more specific.
 
-Text drafted for someone other than the user goes through the `ship-writing` skill before it leaves this chat. A short Slack reply or a paragraph "to share" counts. The skill owns the linter, the readability score, the results line, and the destination notes for each place text can go. Replies to the user in this chat skip the skill, the results line, and the score.
-
-## How to use this file
-
-Every rule in this file is mandatory, and each **Test** is a required check. A draft that fails a test is not finished.
-
-Each rule has 3 parts: the principle, why it matters, and a test to run against a draft. The rules don't depend on the topic. When a draft fails a test, the principle says what to change.
+Every rule is mandatory, and each **Test** is a required check. A draft that fails a test is not finished. Each rule has a principle, why it matters, and a test. When a draft fails a test, the principle says what to change.
 
 ---
 
@@ -22,7 +16,7 @@ Every sentence MUST pass all five checks. The rule that defines each one follows
 
 1. **Active voice.** A named person, team, or system does the action.
 2. **One idea.** Split a run-on at its second clause.
-3. **Short.** Under 20 words.
+3. **Short.** Aim for under 20 words, and never go past 25.
 4. **Plain words.** Use the verb a person says out loud.
 5. **NO FILLER.** Every word MUST add a fact. Delete each word that adds none.
 
@@ -68,7 +62,7 @@ Every sentence MUST pass all five checks. The rule that defines each one follows
 
 - Wordy phrases: "in order to" becomes "to", "is able to" becomes "can", "due to the fact that" becomes "because", "a number of" becomes a count, "at this point" becomes "now", "in terms of", "with regard to", "going forward".
 - Verbs hidden in nouns: "make a decision" becomes "decide", "perform an analysis" becomes "analyze", "provide support for" becomes "support".
-- Filler adverbs: "basically", "essentially", "actually", "simply", "just", "really", "quite", "fairly".
+- Filler adverbs: "basically", "essentially", "actually", "simply", "just", "really", "quite", "fairly". The one exception is the user's own voice in kudos posts, under "The user's voice".
 - Vague filler nouns: "aspect", "element", "factor", "approach", "solution", "space", "landscape" used where a specific noun exists. Name the specific thing.
 - Stretchy openers: "there is", "there are", "it is X that", "the fact that". Start with the subject and its verb.
 - Stacked qualifiers and asides: a parenthetical or "which" clause that interrupts the main clause. Move it to its own sentence or cut it.
@@ -122,7 +116,7 @@ Cutting never drops a fact, number, name, or link. If a whole sentence turns out
 
 **Why.** Git and decision records carry history. A defense of an obvious choice adds length and invites doubt.
 
-**Test.** Find each history word and each sentence that argues rather than states. Rewrite it as the current fact, or move the rationale to the decision record, once.
+**Test.** Find each history word and each sentence that argues rather than states. Rewrite it as the current fact, or move the rationale to the decision record, once. A design doc's History section and dated status line follow DESIGN_DOCS.md instead.
 
 ## No meta-announcements
 
@@ -142,11 +136,11 @@ Cutting never drops a fact, number, name, or link. If a whole sentence turns out
 
 **Why.** Readers stop early. The ones who stop after one sentence should still leave with the point.
 
-**Test.** Read only the first sentence of each unit. Does it state the point, or set up for one? A doc's opening uses a commitment verb ("proposes", "decides", "replaces"), not an exploratory one ("examines", "explores", "considers"). A yes-or-no question gets "Yes" or "No" as its first word.
+**Test.** Read only the first sentence of each unit. Does it state the point, or set up for one? A doc's opening uses a commitment verb ("proposes", "decides", "replaces"), not an exploratory one ("examines", "explores", "considers"). A design doc opens with its TL;DR, as DESIGN_DOCS.md sets out. A yes-or-no question gets "Yes" or "No" as its first word.
 
 ## No warm-up, no wind-down
 
-**Principle.** Start with the content and stop when it ends. Don't open by restating the question, praising it, or announcing the answer's shape. Don't close with a recap, a question that offers more work ("Want me to...?", "I can write..."), or a hope that it helped.
+**Principle.** Start with the content and stop when it ends. Don't open by restating the question, praising it, or announcing the answer's shape. Don't close with a recap or a hope that it helped. A closer is fine when it names one concrete next step or offer the reader can act on, like "Next: run the tests." Skip it when nothing is left open.
 
 **Why.** Openers and closers are the easiest padding to spot. They push the point down a line and make a reply feel written by a template.
 
@@ -259,26 +253,21 @@ Cutting never drops a fact, number, name, or link. If a whole sentence turns out
 
 ---
 
-# Chat
+# The user's voice
 
-The length, sentence, and bullet limits for replies to the user live in the "Every chat reply" section of CLAUDE.md. This section adds the style rules.
+Text goes out under the user's name, so it sounds like the user inside the hard limits above.
 
-Answer in 1 to 3 sentences first. Add detail only when the user needs it to act.
+**Principle.** The user joins related clauses with "so", "because", or "but", uses "we" for team decisions, and writes in a spoken tone. Shared docs never use "I".
 
-**Recommend, don't survey.** Give one recommendation and the strongest reason. Mention an alternative only when it changes what the user does next.
+**Why.** The user prefers their own drafts to choppy runs of 8 to 12 word sentences, which read like a checklist.
 
-**Missing context.** State the assumption you used in one sentence, and answer. Don't close by asking for the missing detail ("Tell me X and I can...").
+**Test.** Read the draft aloud. If 4 sentences in a row have the same short shape, join one causally linked pair.
 
-**How-to questions.** Give the recommended approach in a short paragraph or a few steps. Skip the survey of options.
+## Slack
 
-Use everyday words and full sentences, with no shorthand. Write for sharp peers. Use an analogy only for a concept with no standard vocabulary.
-
----
-
-# Code comments and commit messages
-
-These two skip `ship-writing`, so their rules live here.
-
-**Code comments.** Comment the why. One line by default, two at most. A comment that needs a paragraph means the code or the name should change. Explain what code does only when the code is hard to follow. A business or regulatory reason the code can't show always earns a comment. Short never means cryptic.
-
-**Commit messages.** The subject line names the specific change, like "Cap retry backoff at 30s", instead of the activity. A body, when needed, explains why.
+- Direct, professional, and casual, with no fluff. DMs stay short.
+- Updates run "What's done, what's next, open questions", with exact PR numbers, metric names, and figures.
+- The user says "unblock" and "POC" and uses technical names as they are.
+- Emoji are rare in technical channels and absent in cross-team ones. Cross-team posts are more formal and link PRs and docs up front.
+- Kudos and celebration posts stay warm and specific, add the personal why, and keep the user's intensifiers ("a lot of", "really"), "folks", and one exclamation mark.
+- When editing the user's own text, fix only typos, spacing, and grammar.

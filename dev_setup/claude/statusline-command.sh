@@ -3,6 +3,7 @@
 input=$(cat)
 
 model=$(echo "$input" | jq -r '.model.display_name // "Unknown"')
+effort=$(echo "$input" | jq -r '.effort.level // empty')
 used=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
 five_pct=$(echo "$input" | jq -r '.rate_limits.five_hour.used_percentage // empty')
 week_pct=$(echo "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
@@ -15,8 +16,9 @@ if [ -n "$used" ]; then
   filled=$(( used_int * 20 / 100 ))
   empty=$(( 20 - filled ))
   bar=""
-  for i in $(seq 1 $filled); do bar="${bar}█"; done
-  for i in $(seq 1 $empty); do bar="${bar}░"; done
+  # A while loop, because macOS `seq 1 0` prints "1 0" and would add 2 extra blocks.
+  i=0; while [ $i -lt $filled ]; do bar="${bar}█"; i=$((i+1)); done
+  i=0; while [ $i -lt $empty ]; do bar="${bar}░"; i=$((i+1)); done
   ctx_part=$(printf "%s \033[0;33m%d%%\033[0m" "$bar" "$used_int")
 else
   ctx_part=""
@@ -49,8 +51,17 @@ fi
 
 # Assemble output
 output=$(printf "\033[0;36m%s\033[0m" "$model")
+[ -n "$effort" ] && output="$output $(printf "\033[0;35m[%s]\033[0m" "$effort")"
 [ -n "$ctx_part" ] && output="$output  $ctx_part"
 [ -n "$rate_part" ] && output="$output  $rate_part"
 output="$output  \033[38;5;64m$cwd\033[0m"
+
+# ADHD mode: on by default, off when ~/.claude/adhd-state/<session_id>.off exists
+sid=$(echo "$input" | jq -r '.session_id // empty')
+if [ -n "$sid" ] && [ -f "$HOME/.claude/adhd-state/$sid.off" ]; then
+  output="$output  \033[2mADHD:off\033[0m"
+else
+  output="$output  \033[38;5;64mADHD:on\033[0m"
+fi
 
 printf "%b" "$output"

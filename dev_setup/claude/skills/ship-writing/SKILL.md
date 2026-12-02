@@ -50,19 +50,13 @@ Then stop and say so. Name the score range and the kind of nit later rounds kept
 
 The linter catches banned phrases, dash and semicolon density, and frontmatter shape. Run every **Test** in `~/.claude/WRITING.md` in order, plus the destination note. For a design doc, also run every test in DESIGN_DOCS.md and walk "What the doc has to answer" item by item.
 
-Run these first, on every section, because they catch the worst failures:
-
-- **The first sentence stands alone.** No opening sentence relies on a reference outside it.
-- **No warm-up, no wind-down.** Delete the first and last sentence of each unit. If no fact was lost, keep them deleted.
-- **Sentence length.** Split or cut any sentence over 25 words. Most should sit under 20.
-- **Cut pass.** Delete every word whose removal leaves the meaning unchanged. Expect the draft to shrink by a fifth or more. If it didn't shrink, do the pass again.
-- **Reread after every edit.** Read each touched section in full, top to bottom, as a first-time reader.
+Run these WRITING.md tests first, on every section, because they catch the worst failures: "The first sentence stands alone", "No warm-up, no wind-down", "One idea per sentence" (the sentence-length cap), "Cut the padding inside a sentence", and "Reread after every edit". Expect the cut pass to shrink the draft by a fifth or more. If it didn't shrink, do the pass again.
 
 ## 5. Show the draft and confirm it was read
 
 The user owns every line sent under their name. A doc that reads as unread costs trust no later fix buys back. This step gets the text read.
 
-- **Lead with the results line:** `Lint: <✓ 0 issues | N findings> · Readability: <score> (<band>) · Confidence: 0.XX`. Confidence rates how well the draft's claims are verified, on CLAUDE.md's scale. If a step didn't run, name it and the reason in place of its value. The line stays in chat and never enters the draft.
+- **Lead with the results line:** `Lint: <✓ 0 issues | N findings> · Readability: <score> (<band>)`. The reply's `[Confidence: 0.XX]` tag rates how well the draft's claims are verified. If a step didn't run, name it and the reason in place of its value. The line stays in chat and never enters the draft.
 - **Show the full text.** For anything over about 30 lines, show one section at a time and wait for an "ok" before the next.
 - **For a revision,** show the before and after of each changed passage, then the whole section around it.
 - **For a review reply,** show it next to the comment it answers. Flag a reply over 3 sentences.
@@ -72,10 +66,8 @@ If the user asks for changes, edit the same scratch file, rerun steps 2 to 4, an
 
 Approval means "this text is right." Sending it is a separate decision, even when the user gives both at once.
 
-## 6. Copy to the destination, then delete the scratch file
+## 6. Ask before it goes out, then clean up
 
-Paste the approved text where it goes: the Slack composer, the PR or comment body, or the doc. After the copy succeeds, delete the scratch file. Don't delete it before approval. If the delete is blocked, give the user the path and the `rm` command.
+Writing the text anywhere another person can see it is the send: a PR or comment body, a doc under review, Slack, Jira, or email. That is a Hard Stop in CLAUDE.md, draft PRs included, so ask as a separate question from step 5: "Post this to <destination>?" Wait for a yes.
 
-## 7. This skill sends nothing
-
-The loop ends with an approved draft sitting in its destination. Posting it is a Hard Stop in CLAUDE.md. That covers a Slack message, a Jira or Confluence comment, an email, a published artifact, and opening or pushing a PR, draft PRs included. Ask before it goes out, as a separate question from step 5.
+After the text is in place, delete the scratch file. Don't delete it before approval. If the delete is blocked, give the user the path and the `rm` command.

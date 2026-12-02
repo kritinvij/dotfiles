@@ -4,22 +4,33 @@ description: PR description standards. Five required fields for every pull reque
 type: process
 ---
 
-**When this applies:** before running `gh pr create` or drafting a PR description.
+**When this applies:** before running `gh pr create` or drafting a PR description. Draft the text through the `ship-writing` skill. Opening the PR is a Hard Stop in CLAUDE.md.
 
-Every PR must include all five fields. "N/A" is acceptable only for truly trivial changes.
+First look for the repo's PR template (`.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE.md`, or a `PULL_REQUEST_TEMPLATE/` folder) and any repo doc on PR bodies. The repo's conventions win.
 
-1. **What changed** - one specific sentence about the code change.
-2. **Why** - Jira ticket reference or motivation (e.g., `Fixes EAL-XXXX`).
-3. **How to test** - exact steps a reviewer can follow.
-4. **Migration impact** - schema changes, feature flag coordination, config changes needed. "None" if clean.
-5. **Rollback plan** - for infra or migration changes. "Revert commit X" is acceptable minimum.
+Every PR includes all five fields. "N/A" is fine only for a trivial change.
 
-Always follow the PR template for the specific repo if one exists (`.github/pull_request_template.md`).
+1. **What changed:** one specific sentence about the outcome, not a list of code details.
+2. **Why:** the Jira ticket (`Fixes PROJ-123`) or the motivation.
+3. **How to test:** exact steps a reviewer can follow, with the commands and results you ran.
+4. **Migration impact:** schema changes, feature flag coordination, or config changes. "None" if clean.
+5. **Rollback plan:** for infra or migration changes. "Revert commit X" is the minimum.
 
-Pass body via heredoc:
+Follow WRITING.md "Reference only what the reader can open". Real Jira IDs and PR numbers are fine.
+
+Pass the body through a heredoc:
+
 ```bash
 gh pr create --title "..." --body "$(cat <<'EOF'
-## Summary
+## What changed
+...
+## Why
+...
+## How to test
+...
+## Migration impact
+...
+## Rollback plan
 ...
 EOF
 )"

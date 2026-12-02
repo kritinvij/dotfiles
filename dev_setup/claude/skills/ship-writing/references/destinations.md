@@ -26,7 +26,7 @@ Each comment holds one finding: the location, the problem, and a concrete fix. U
 - Change only what the reviewer asked for. A broad rewrite in answer to a narrow ask forces a full re-review and costs the reviewer's trust.
 - Show the before and after of each changed passage.
 - Reread the whole section that contains each change, as a first-time reader, before pushing.
-- Push the fix as a new commit whose message names the change. Then reply once in each thread, inline, in one line: the fixing commit SHA or the reason for declining. Answer a question in 1 to 3 sentences. Don't post a top-level summary comment.
+- Push the fix as a new commit whose message names the change, then reply as GIT_WORKFLOW.md "Review threads" step 6 says. Answer a question in 1 to 3 sentences.
 
 ## Slack and email
 

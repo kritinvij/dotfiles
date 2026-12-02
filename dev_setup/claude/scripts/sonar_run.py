@@ -1,15 +1,38 @@
-"""Run the sonarqube-local MCP server's analyze_code_snippet on every Java file a branch changes.
+"""Run the SonarQube MCP server's analyze_code_snippet on every Java file a branch changes.
 
 Usage: python3 sonar_run.py <repo_dir> <project_key> [file ...]
+       python3 sonar_run.py --mark <repo_dir>
 Spawns the same pinned image the Claude Code plugin uses, speaks MCP JSON-RPC over stdio,
 and prints one line per finding. SONARQUBE_TOKEN and SONARQUBE_ORG come from the environment.
+A full run (no file arguments) with no errors records the check for the current HEAD, which
+unblocks `gh pr create` in sonar-before-pr.sh. `--mark` records it without running, for
+checks done through the MCP tool.
 """
+import hashlib
 import json
 import os
 import select
 import subprocess
 import sys
 import time
+
+
+def mark_checked(repo_dir):
+    root = subprocess.run(["git", "-C", repo_dir, "rev-parse", "--show-toplevel"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+    head = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+    state_dir = os.path.expanduser("~/.claude/state/sonar-checked")
+    os.makedirs(state_dir, exist_ok=True)
+    # The key matches sonar-before-pr.sh: first 16 hex chars of the SHA-1 of the repo root.
+    with open(os.path.join(state_dir, hashlib.sha1(root.encode()).hexdigest()[:16]), "w") as f:
+        f.write(head + "\n")
+    print(f"Sonar check recorded for {head[:7]} in {root}")
+
+
+if sys.argv[1] == "--mark":
+    mark_checked(sys.argv[2] if len(sys.argv) > 2 else ".")
+    sys.exit(0)
 
 IMAGE = "sonarsource/sonarqube-mcp@sha256:e1a31da56d1006e45bfb2b0f4f4a9ce2de5051d84e07446c5dafabdff13b0415"
 repo, project_key = sys.argv[1], sys.argv[2]
@@ -19,8 +42,6 @@ files = subprocess.run(["git", "-C", repo, "diff", "--name-only", "origin/main..
 if len(sys.argv) > 3:
     files = [f for f in files if f in sys.argv[3:]]
 
-if not os.environ.get("SONARQUBE_ORG"):
-    sys.exit("Set SONARQUBE_ORG to your SonarCloud organization key.")
 env = dict(os.environ, TELEMETRY_DISABLED="true", SONARQUBE_FORCE_LOCAL_ANALYSIS="true")
 proc = subprocess.Popen(
     ["docker", "run", "--init", "--pull=missing", "-i", "--rm", "--cap-drop=ALL", "--security-opt=no-new-privileges",
@@ -71,6 +92,7 @@ props = tool["inputSchema"].get("properties", {})
 print("analyze_code_snippet params:", sorted(props))
 
 total = 0
+errors = 0
 for rel in files:
     path = os.path.join(repo, rel)
     if not os.path.exists(path):
@@ -90,6 +112,7 @@ for rel in files:
         time.sleep(10)  # The analyzers are still loading.
     if "error" in res:
         print(f"{rel}: ERROR {res['error'].get('message')}")
+        errors += 1
         continue
     text = "".join(c.get("text", "") for c in res["result"].get("content", []))
     try:
@@ -100,7 +123,9 @@ for rel in files:
     issues = [i for i in issues if not str(i.get("ruleKey", "")).endswith("S1598")]
     total += len(issues)
     if data is None:
-        print(f"{rel}: {text[:300]}")
+        # An unparsed reply means the file wasn't analyzed, so the check must not be recorded.
+        print(f"{rel}: UNPARSED {text[:300]}")
+        errors += 1
     for i in issues:
         rng = i.get("textRange") or {}
         print(f"{rel}:{rng.get('startLine', '?')} {i.get('ruleKey')} {i.get('severity', '')} {i.get('message', '')}")
@@ -109,3 +134,5 @@ for rel in files:
 print(f"TOTAL findings (S1598 ignored): {total} across {len(files)} files")
 proc.stdin.close()
 proc.terminate()
+if len(sys.argv) <= 3 and errors == 0:
+    mark_checked(repo)

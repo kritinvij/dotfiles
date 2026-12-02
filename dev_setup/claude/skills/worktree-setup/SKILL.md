@@ -8,8 +8,8 @@ type: process
 
 ## Rules
 
-- Main checkout always stays on `main`, read-only for git ops (log, diff, status).
-- Never run `git checkout -b` or `git switch -c` in the main checkout.
+- The main checkout stays on `main`. Its only git writes are the update in `~/.claude/GIT_WORKFLOW.md` step 1.
+- Never create a branch with `git checkout -b` or `git switch -c` there. `git worktree add -b` below is the one way to create a branch.
 
 ## Setup
 
@@ -18,8 +18,8 @@ type: process
 git worktree add .worktrees/<branch-name> -b <branch-name>
 cd .worktrees/<branch-name>
 
-# Ensure .worktrees/ is in .gitignore (check first, use ~/.gitignore if project-level is off-limits)
-grep -q '\.worktrees' .gitignore || echo ".worktrees/" >> ~/.gitignore
+# The global excludesFile already ignores .worktrees/; add it only if git doesn't ignore it yet
+git check-ignore -q .worktrees/ || echo ".worktrees/" >> "$(git config --get core.excludesFile)"
 ```
 
 Branch name format: `<type>/<jira-ticket>-<short-description>` (see `commit-standards` skill).

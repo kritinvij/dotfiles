@@ -1703,8 +1703,6 @@
 	<real>0.59999999999999998</real>
 	<key>SshIntegrationForURLs</key>
 	<true/>
-	<key>SuppressShellIntegrationUpgradeAnnouncementForHost_krvij@YYGVJM9C7R</key>
-	<true/>
 	<key>TabStyle</key>
 	<integer>3</integer>
 	<key>TabStyleWithAutomaticOption</key>
