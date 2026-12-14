@@ -91,12 +91,14 @@
 	<string>F73D6419-3A6F-4AB7-AA71-4410C127A3ED</string>
 	<key>DimBackgroundWindows</key>
 	<true/>
-	<key>DimOnlyText</key>
+	<key>DimInactiveSplitPanes</key>
 	<true/>
+	<key>DimOnlyText</key>
+	<false/>
 	<key>DisableFullscreenTransparency</key>
 	<false/>
 	<key>EnableAPIServer</key>
-	<false/>
+	<true/>
 	<key>EnableDivisionView</key>
 	<true/>
 	<key>EnableProxyIcon</key>
@@ -221,7 +223,7 @@
 	<key>HapticFeedbackForEsc</key>
 	<false/>
 	<key>HideActivityIndicator</key>
-	<false/>
+	<true/>
 	<key>HideScrollbar</key>
 	<false/>
 	<key>HideTab</key>
@@ -231,7 +233,7 @@
 	<key>IRMemory</key>
 	<integer>400</integer>
 	<key>LeftTabBarWidth</key>
-	<real>171</real>
+	<real>192</real>
 	<key>NeverWarnAboutPossibleOverrides</key>
 	<true/>
 	<key>NeverWarnAboutPossibleOverrides_selection</key>
@@ -403,7 +405,7 @@
 			<key>Background Image Location</key>
 			<string></string>
 			<key>Blend</key>
-			<real>0.38310546875000007</real>
+			<real>0.55231254200637037</real>
 			<key>Blinking Cursor</key>
 			<false/>
 			<key>Blur</key>
@@ -436,6 +438,8 @@
 				<key>Red Component</key>
 				<real>0.73333334922790527</real>
 			</dict>
+			<key>Cursor Smooth Slide</key>
+			<true/>
 			<key>Cursor Text Color</key>
 			<dict>
 				<key>Blue Component</key>
@@ -458,6 +462,8 @@
 			<key>Disable Window Resizing</key>
 			<true/>
 			<key>Draw Powerline Glyphs</key>
+			<true/>
+			<key>Enable Progress Bars</key>
 			<true/>
 			<key>Flashing Bell</key>
 			<true/>
@@ -864,6 +870,10 @@
 			<integer>30</integer>
 			<key>Shortcut</key>
 			<string></string>
+			<key>Show Mark Indicators</key>
+			<false/>
+			<key>Show Rich Tab Content</key>
+			<true/>
 			<key>Show Status Bar</key>
 			<false/>
 			<key>Silence Bell</key>
@@ -886,6 +896,8 @@
 				<key>components</key>
 				<array/>
 			</dict>
+			<key>Subtitle</key>
+			<string>\(user.claudeTask)</string>
 			<key>Sync Title</key>
 			<false/>
 			<key>Tab Color</key>
@@ -901,6 +913,55 @@
 				<key>Red Component</key>
 				<real>0.359375</real>
 			</dict>
+			<key>Tab Content Layout</key>
+			<array>
+				<dict>
+					<key>id</key>
+					<string>builtin.title</string>
+					<key>size</key>
+					<string>small</string>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>builtin.subtitle</string>
+					<key>lines</key>
+					<integer>2</integer>
+					<key>size</key>
+					<string>small</string>
+				</dict>
+				<dict>
+					<key>id</key>
+					<string>builtin.job</string>
+					<key>size</key>
+					<string>small</string>
+				</dict>
+			</array>
+			<key>Tab Content Lines</key>
+			<dict>
+				<key>builtin.job</key>
+				<dict>
+					<key>italic</key>
+					<true/>
+					<key>text</key>
+					<string>&lt;font color="\(statusColor)"&gt;\(iterm2.escape_html(string: status?))&lt;/font&gt;</string>
+				</dict>
+				<key>builtin.subtitle</key>
+				<dict>
+					<key>collapse</key>
+					<true/>
+					<key>html</key>
+					<true/>
+				</dict>
+				<key>builtin.title</key>
+				<dict>
+					<key>collapse</key>
+					<true/>
+					<key>html</key>
+					<true/>
+				</dict>
+			</dict>
+			<key>Tab Content Maximum Lines</key>
+			<integer>10</integer>
 			<key>Tags</key>
 			<array/>
 			<key>Terminal Type</key>
@@ -908,7 +969,7 @@
 			<key>Thin Strokes</key>
 			<integer>1</integer>
 			<key>Title Components</key>
-			<integer>3</integer>
+			<integer>1</integer>
 			<key>Transparency</key>
 			<real>0.20557045118343195</real>
 			<key>Triggers</key>
@@ -1604,6 +1665,8 @@
 			<integer>30</integer>
 			<key>Shortcut</key>
 			<string></string>
+			<key>Show Rich Tab Content</key>
+			<true/>
 			<key>Silence Bell</key>
 			<false/>
 			<key>Smart Selection Rules</key>
@@ -1640,6 +1703,8 @@
 	</array>
 	<key>NotifyOnlyForCriticalShellIntegrationUpdates</key>
 	<false/>
+	<key>OfferToResumeAgentConversations</key>
+	<true/>
 	<key>OnlyWhenMoreTabs</key>
 	<false/>
 	<key>OpenArrangementAtStartup</key>
@@ -1697,6 +1762,8 @@
 	<false/>
 	<key>ShowPaneTitlesEvenIfOnlyOnePane</key>
 	<false/>
+	<key>ShowTabSwitcherWhenCyclingTabs</key>
+	<false/>
 	<key>SoundForEsc</key>
 	<false/>
 	<key>SplitPaneDimmingAmount</key>
@@ -1716,9 +1783,7 @@
 	<key>TmuxPauseModeAgeLimit</key>
 	<integer>120</integer>
 	<key>ToolbeltTools</key>
-	<array>
-		<string>Session Status</string>
-	</array>
+	<array/>
 	<key>UseBorder</key>
 	<true/>
 	<key>UseVirtualKeyCodesForDetectingDigits</key>
