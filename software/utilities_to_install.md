@@ -20,8 +20,8 @@ Command-line tools and some apps live in `dev_setup/Brewfile`. Run `brew bundle 
 | Caffeine or Amphetamine | Keeps the Mac awake |
 | ScreenBrush | Draws on the screen |
 | MeetingBar | Shows calendar meetings in the menu bar |
-| Hidden Bar | Hides menu bar icons |
 | Glance (https://tryglance.app) | Face unlock for the Mac |
+| holo.connect (https://github.com/MyHoloLove/holo-connect/releases/tag/v1.0.5) | Android device connection. Install from the DMG. Needs `adb` and `scrcpy`, which it offers to install with Homebrew |
 
 ## Productivity and media
 
