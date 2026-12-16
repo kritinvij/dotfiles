@@ -4,6 +4,10 @@ const domain = (...names) =>
   new RegExp(`^https?://([^/]*\\.)?(${names.join("|").replace(/\./g, "\\.")})(/|$|\\?)`);
 
 export default {
+  options: {
+    hideIcon: true,
+    logRequests: false, // Turn on only while debugging; logs can include URLs.
+  },
   defaultBrowser: {
     name: "Google Chrome",
     profile: "Profile 1",
@@ -12,7 +16,6 @@ export default {
   handlers: [
     {
       match: [
-        domain("hotstar.com", "jiohotstar.com"),
         domain("netflix.com"),
         domain("primevideo.com"),
         domain("airtelxstream.in"),
@@ -27,7 +30,8 @@ export default {
           "amazon.com", "amazon.in", "amazon.co.uk", "amazon.ca", "amazon.de", "amzn.to", "a.co",
           "flipkart.com", "myntra.com", "ebay.com", "etsy.com", "walmart.com", "target.com",
           "bestbuy.com", "aliexpress.com", "nykaa.com", "meesho.com", "ajio.com",
-          "facebook.com", "fb.com", "fb.me", "instagram.com"
+          "facebook.com", "fb.com", "fb.me", "instagram.com",
+          "vercel.app", "addons.mozilla.org", "hotstar.com", "jiohotstar.com"
         ),
       ],
       browser: { name: "Firefox", openInBackground: false },
