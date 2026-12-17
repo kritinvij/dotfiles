@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Hotstar Ad Mute",
-  "version": "0.1.0",
+  "name": "AdHush for JioHotstar",
+  "version": "0.2.0",
   "browser_specific_settings": {
     "gecko": {
       "id": "hotstar-ad-mute@local",
@@ -13,6 +13,22 @@
       }
     }
   },
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "AdHush",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
   "content_scripts": [
     {
       "matches": [
@@ -20,6 +36,7 @@
         "https://www.jiohotstar.com/*"
       ],
       "js": [
+        "defaults.js",
         "content.js"
       ],
       "run_at": "document_idle",

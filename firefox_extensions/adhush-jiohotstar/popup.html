@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AdHush</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --fg: #1a1a1a; --muted: #666; --accent: #1f6feb; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #1c1b22; --fg: #e8e6ed; --muted: #9a98a3; --accent: #7aa7ff; }
+    }
+    body { font: 13px system-ui, sans-serif; margin: 0; padding: 12px 14px; width: 260px; background: var(--bg); color: var(--fg); }
+    h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 12px 0 4px; }
+    h2:first-child { margin-top: 0; }
+    label { display: flex; gap: 8px; align-items: center; padding: 3px 0; }
+    input[type="checkbox"] { accent-color: var(--accent); }
+    p { color: var(--muted); font-size: 11px; margin: 4px 0 0; }
+  </style>
+</head>
+<body>
+  <form id="settings">
+    <h2>Ads</h2>
+    <label><input type="checkbox" name="adMute"> Mute during ads</label>
+    <label><input type="checkbox" name="adSkip"> Click "Skip Ad" when shown</label>
+    <label><input type="checkbox" name="adFastForward"> Fast-forward ads (16x)</label>
+    <label><input type="checkbox" name="autoUnmute"> Auto-unmute when content plays</label>
+    <label><input type="checkbox" name="resumeAfterAd"> Resume show if paused after ad</label>
+
+    <h2>Binge mode</h2>
+    <label><input type="checkbox" name="binge"> Auto-skip intro, recap, next episode</label>
+
+    <h2>Audio</h2>
+    <label><input type="checkbox" name="nightMode"> Night mode (tame loud scenes)</label>
+    <label><input type="checkbox" name="dialogueBoost"> Dialogue booster</label>
+    <p>Audio modes take over the video's sound. Turning them off later needs a page reload.</p>
+  </form>
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
