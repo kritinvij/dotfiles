@@ -1,4 +1,4 @@
-// Hotstar helper: mutes, skips and fast-forwards ads, auto-skips intros and recaps,
+// AdHush for JioHotstar: mutes, skips and fast-forwards ads, auto-skips intros and recaps,
 // and adds night mode and a dialogue booster. Settings come from the popup.
 (() => {
   "use strict";
@@ -26,7 +26,7 @@
     bingePattern: /^(Skip Intro|Skip Recap|Skip Credits|Next Episode|Play Next|Watch Next)$/i,
   };
 
-  const TAG = "[hotstar-ad-mute]";
+  const TAG = "[adhush]";
   const THROTTLE_MS = 200;
   const POLL_MS = 500;
   const CLICK_COOLDOWN_MS = 1500;
