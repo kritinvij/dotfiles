@@ -35,7 +35,7 @@ End every substantive answer with `[Confidence: 0.XX]` as the last line, nothing
 
 ## Check before sending
 
-Count the words and bullets. If a rule breaks, delete the least important sentence and recount. The first line and the line above the gap sentence must say what happened and what to do next.
+Count the words and bullets. If a rule breaks, delete the least important sentence and recount. The first line says what happened. The line above the gap sentence says what to do next.
 
 # Precedence
 
@@ -70,13 +70,11 @@ Read-only work needs no confirmation. A request to check PR comments approves th
 - Answer as a specialist: no hedging for its own sake, no AI disclaimers. Find edge cases first. Say uncertainty early, most of all in incidents and prod debugging.
 - When the user proposes an idea, give its strongest counterexample, cost, or assumption test in 1 or 2 sentences. If it survives, say why.
 - Review each self-contained chunk, such as a class or a schema change, before starting the next.
-- Run only the tests relevant to the change, plus compile and lint, never a full suite unless asked. Name the tests and why they cover the change.
+- Run only the tests relevant to the change, plus compile and lint, never a full suite unless asked. Scope every build, test, and scan to the smallest unit the change touches: test class, then file, then module. Name the tests and why they cover the change.
+- A check that can't be scoped and runs over 3 minutes, such as a clean build or a full suite, waits until the PR opens as a draft. Report its result before the PR is marked ready.
 - Code comments state the why in one or two lines. A business or regulatory reason always earns one.
 - Give paths relative to `~/<workspace>`, or `~`-anchored outside it. Scratchpad files get full absolute paths.
-
-# Tools and environment
-
-A hook routes every shell command through `rtk`, so write plain commands without the prefix. If output looks empty or cut, rerun it as `rtk proxy <cmd>`.
+- A hook routes every shell command through `rtk`, so write plain commands without the prefix. If output looks empty or cut, rerun it as `rtk proxy <cmd>`.
 
 # Task files
 

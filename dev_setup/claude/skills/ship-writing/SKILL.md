@@ -5,9 +5,7 @@ description: Use before drafted text leaves this chat for other readers. That co
 
 # Ship writing
 
-Every step below is mandatory. Skipping the lint, the score, or the self-audit means the draft is not ready to show.
-
-Every draft for other readers goes through this loop before it reaches its destination.
+Every draft for other readers goes through this loop before it reaches its destination. Every step is mandatory: a draft that skipped the lint, the score, or the self-audit isn't ready to show.
 
 ## 1. Draft in one scratch file
 
@@ -33,7 +31,7 @@ Fix every finding. If you disagree with one, fix it anyway, or add `human-writte
 
 ## 3. Score with doc-readability and fix real issues
 
-Run the `doc-readability` skill on the same file. Fix every issue it flags, then rerun it and report the new score. The label forms in DESIGN_DOCS.md's "Tag the payload" stay as written, even when flagged as fragments. There is no target score. A doc is done when every real issue is fixed.
+Run the `doc-readability` skill on the same file. It returns a score and, separately, the PR reviewer's writing-style findings. Fix every finding and every real issue, then rerun it and report the new score. The label forms in DESIGN_DOCS.md's "Tag the payload" stay as written, even when flagged as fragments. There is no target score. A doc is done when every real issue is fixed.
 
 ### When to stop rescoring
 
@@ -50,7 +48,7 @@ Then stop and say so. Name the score range and the kind of nit later rounds kept
 
 Check facts first. Every number, name, path, and claim must trace to tool output, code, or a source read this session. Fix or cut any that doesn't, and recheck one that came from before a context summary.
 
-The linter catches banned phrases, dash and semicolon density, and frontmatter shape. Run every **Test** in `~/.claude/WRITING.md` in order, plus the destination note. For a design doc, also run every test in DESIGN_DOCS.md and walk "What the doc has to answer" item by item.
+The linter catches banned phrases, dash and semicolon density, and frontmatter shape. Then run every **Test** in `~/.claude/WRITING.md`, plus the destination note. For a design doc, also run every test in DESIGN_DOCS.md and walk "What the doc has to answer" item by item.
 
 Run these WRITING.md tests first, on every section, because they catch the worst failures: "The first sentence stands alone", "No warm-up, no wind-down", "One idea per sentence" (the sentence-length cap), "Cut the padding inside a sentence", and "Reread after every edit". Expect the cut pass to shrink the draft by a fifth or more. If it didn't shrink, do the pass again.
 
@@ -58,7 +56,7 @@ Run these WRITING.md tests first, on every section, because they catch the worst
 
 The user owns every line sent under their name. A doc that reads as unread costs trust no later fix buys back. This step gets the text read.
 
-- **Lead with the results line:** `Lint: <✓ 0 issues | N findings> · Readability: <score> (<band>)`. The reply's `[Confidence: 0.XX]` tag rates how well the draft's claims are verified. If a step didn't run, name it and the reason in place of its value. The line stays in chat and never enters the draft.
+- **Lead with the results line:** `Lint: <✓ 0 issues | N findings> · Style: <0 | N findings> · Readability: <score> (<band>)`. The reply's `[Confidence: 0.XX]` tag rates how well the draft's claims are verified. If a step didn't run, name it and the reason in place of its value. The line stays in chat and never enters the draft.
 - **Show the full text.** For anything over about 30 lines, show one section at a time and wait for an "ok" before the next.
 - **For a revision,** show the before and after of each changed passage, then the whole section around it.
 - **For a review reply,** show it next to the comment it answers. Flag a reply over 3 sentences.
@@ -72,4 +70,4 @@ Approval means "this text is right." Sending it is a separate decision, even whe
 
 Writing the text anywhere another person can see it is the send: a PR or comment body, a doc under review, Slack, Jira, or email. That is a Hard Stop in CLAUDE.md, draft PRs included, so ask as a separate question from step 5: "Post this to <destination>?" Wait for a yes.
 
-After the text is in place, delete the scratch file. Don't delete it before approval. If the delete is blocked, give the user the path and the `rm` command.
+After the text is in place, delete the scratch file in the same turn. Don't delete it before approval. If the delete is blocked, give the user the path and the `rm` command.

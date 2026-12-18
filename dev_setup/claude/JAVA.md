@@ -9,7 +9,7 @@ Read this before any work in a repo with `build.gradle` or `settings.gradle`. Th
 
 ## On each commit
 
-Run `./gradlew compileJava compileTestJava spotlessCheck`, plus the relevant test classes from GIT_WORKFLOW.md step 9 with `./gradlew test --tests '<FullyQualifiedTestClass>'`.
+Run `./gradlew :<module>:compileJava :<module>:compileTestJava :<module>:spotlessCheck` for each changed module, plus the relevant test classes from GIT_WORKFLOW.md step 9 with `./gradlew :<module>:test --tests '<FullyQualifiedTestClass>'`. The `java-pr-gate` skill, step 1, says how to find the modules.
 
 ## Before each push and each PR
 

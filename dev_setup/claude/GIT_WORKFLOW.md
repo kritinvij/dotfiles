@@ -20,7 +20,7 @@ Read this before any branch, commit, squash, push, PR, or review-thread work. Ev
 8. When a rebase conflicts, read both sides and understand the change before resolving it. Don't default to "ours" or "theirs".
 9. Run the tests relevant to the branch's changes, as CLAUDE.md requires, and read the output. For "complete tests" or a "full test suite", cover unit, regression, edge case, mutation, blackbox, and end-to-end tests, plus any other fitting type, and say which you skipped and why.
    - Java: the changed test classes, plus the test classes for each changed main class. The `java-pr-gate` skill runs them with the build and Sonar.
-   - web: `yarn test:changed`, which runs the Jest tests related to files changed since the merge base.
+   - web: the changed test files, plus each changed file's own test, `<dir>/__tests__/<Name>.test.tsx`. Run them by path with `yarn test:jest <paths>`. Skip `yarn test:changed`, because it follows imports: a change to a shared file runs much of the suite. First count the dependent tests with `yarn test:jest --listTests --findRelatedTests <changed files> | wc -l`. Over 50 means a shared file changed: open the PR first and let CI run them. Run local tests after, only if CI fails.
    - Python repos: `pytest` on the test files that cover the changed modules.
    - Any other repo: the test files that import or cover the changed files.
 10. Squash into one commit with `git reset --soft "$(git merge-base HEAD origin/main)"`. Never reset to `origin/main` itself, because a fetch in another worktree moves it. Then check that `git diff --name-only origin/main` lists only the branch's own files.
