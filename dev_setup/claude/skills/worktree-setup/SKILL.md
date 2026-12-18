@@ -22,7 +22,7 @@ cd .worktrees/<branch-name>
 git check-ignore -q .worktrees/ || echo ".worktrees/" >> "$(git config --get core.excludesFile)"
 ```
 
-Branch name format: `<type>/<jira-ticket>-<short-description>` (see `commit-standards` skill).
+Branch name format: `<type>/<jira-ticket>-<short-description>`, lowercase with hyphens. Include the ticket when one exists, and keep the description under 40 characters. The worktree directory matches the branch name.
 
 ## Before Starting Code Changes
 
