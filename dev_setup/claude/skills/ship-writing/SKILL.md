@@ -50,7 +50,7 @@ Check facts first. Every number, name, path, and claim must trace to tool output
 
 The linter catches banned phrases, dash and semicolon density, and frontmatter shape. Then run every **Test** in `~/.claude/WRITING.md`, plus the destination note. For a design doc, also run every test in DESIGN_DOCS.md and walk "What the doc has to answer" item by item.
 
-Run these WRITING.md tests first, on every section, because they catch the worst failures: "The first sentence stands alone", "No warm-up, no wind-down", "One idea per sentence" (the sentence-length cap), "Cut the padding inside a sentence", and "Reread after every edit". Expect the cut pass to shrink the draft by a fifth or more. If it didn't shrink, do the pass again.
+Read each sentence as if saying it aloud in a meeting, and cut or rewrite any you wouldn't say. Then run these WRITING.md tests first, on every section, because they catch the worst failures: "The first sentence stands alone", "No warm-up, no wind-down", "One idea per sentence" (the sentence-length cap), "Cut the padding inside a sentence", and "Reread after every edit". Expect the cut pass to shrink the draft by a fifth or more. If it didn't shrink, do the pass again.
 
 ## 5. Show the draft and confirm it was read
 

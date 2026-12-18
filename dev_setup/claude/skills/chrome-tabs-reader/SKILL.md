@@ -1,9 +1,9 @@
 ---
-name: chrome-screens
+name: chrome-tabs-reader
 description: Read what the user has open in Chrome through osascript. Use when asked to look at their screen, a page, or a tab, or when a task needs text from an open page. Reads the <work-email> profile, plus one personal-profile tab when the user names its URL.
 ---
 
-# Chrome screens
+# Chrome tabs reader
 
 This skill reads the user's open Chrome tabs through `osascript`. It returns tab titles, URLs, and page text, not pixels. It needs no confirmation because it only reads.
 
