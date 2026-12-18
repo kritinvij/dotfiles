@@ -5,13 +5,13 @@ description: Use before drafted text leaves this chat for other readers. That co
 
 # Ship writing
 
-Every draft for other readers goes through this loop before it reaches its destination. Every step is mandatory: a draft that skipped the lint, the score, or the self-audit isn't ready to show.
+Every draft for other readers goes through this loop before it reaches its destination. Every step is mandatory: a draft that skipped the lint, the score, or the self-audit isn't ready to show. A one-line "Fixed in `<sha>`" review reply (GIT_WORKFLOW.md, "Review threads") skips this loop. Every other review reply stays in it.
 
 ## 1. Draft in one scratch file
 
-For a design doc, ADR, or RFC, read `~/.claude/DESIGN_DOCS.md` before the first line. For every destination, read its note in `references/destinations.md`.
+For a design doc, ADR, or RFC, read `~/.claude/DESIGN_DOCS.md` before the first line. For every destination, read `~/.claude/WRITING.md` and the destination's note in `references/destinations.md`.
 
-Before revising a doc on an open PR, pull the branch. List every commit someone else pushed since your last change, bots included, and show the user each diff. That text goes out under the user's name, so it gets read like the rest.
+Before revising a doc on an open PR, pull the branch and read every commit others pushed since your last change, as GIT_WORKFLOW.md, "Review threads", step 3 says.
 
 When the draft answers a reviewer, edit only the sentences their comment is about. Follow "Revising after review" in `references/destinations.md`.
 
@@ -50,17 +50,17 @@ Check facts first. Every number, name, path, and claim must trace to tool output
 
 The linter catches banned phrases, dash and semicolon density, and frontmatter shape. Then run every **Test** in `~/.claude/WRITING.md`, plus the destination note. For a design doc, also run every test in DESIGN_DOCS.md and walk "What the doc has to answer" item by item.
 
-Read each sentence as if saying it aloud in a meeting, and cut or rewrite any you wouldn't say. Then run these WRITING.md tests first, on every section, because they catch the worst failures: "The first sentence stands alone", "No warm-up, no wind-down", "One idea per sentence" (the sentence-length cap), "Cut the padding inside a sentence", and "Reread after every edit". Expect the cut pass to shrink the draft by a fifth or more. If it didn't shrink, do the pass again.
+Read each sentence as if saying it aloud in a meeting, and cut or rewrite any you wouldn't say. Then run these WRITING.md tests first, on every section, because they catch the worst failures: "The first sentence stands alone", "No warm-up, no wind-down", "One idea per sentence" (the sentence-length cap), "Cut the padding inside a sentence", and "Reread after every edit". Then apply WRITING.md, "Length matches the question".
 
 ## 5. Show the draft and confirm it was read
 
 The user owns every line sent under their name. A doc that reads as unread costs trust no later fix buys back. This step gets the text read.
 
-- **Lead with the results line:** `Lint: <✓ 0 issues | N findings> · Style: <0 | N findings> · Readability: <score> (<band>)`. The reply's `[Confidence: 0.XX]` tag rates how well the draft's claims are verified. If a step didn't run, name it and the reason in place of its value. The line stays in chat and never enters the draft.
-- **Show the full text.** For anything over about 30 lines, show one section at a time and wait for an "ok" before the next.
+- **Lead with the results line.** When a check found something or didn't run, write `Lint: <✓ 0 issues | N findings> · Style: <0 | N findings> · Readability: <score> (<band>)`, naming any step that didn't run and why. Otherwise write one line: "All checks clean". The line stays in chat and never enters the draft.
+- **Show the full text.** For anything over about 30 lines, show one section at a time. After each, ask with the AskUserQuestion tool whether to show the next, with options such as "Next section" and "Change this section".
 - **For a revision,** show the before and after of each changed passage, then the whole section around it.
 - **For a review reply,** show it next to the comment it answers. Flag a reply over 3 sentences.
-- **Ask: "Have you read every line of this?"** A go-ahead without a yes isn't approval. If part is unread, name that part and wait.
+- **Ask with the AskUserQuestion tool: "Have you read every line of this?"** Offer "Yes, read every line", "Changes needed", and "Not all read yet". Never ask it in plain text. A go-ahead without a yes isn't approval. If part is unread, name that part and wait.
 
 If the user asks for changes, edit the same scratch file, rerun steps 2 to 4, and return here. If they approve, go to step 6.
 
@@ -68,6 +68,6 @@ Approval means "this text is right." Sending it is a separate decision, even whe
 
 ## 6. Ask before it goes out, then clean up
 
-Writing the text anywhere another person can see it is the send: a PR or comment body, a doc under review, Slack, Jira, or email. That is a Hard Stop in CLAUDE.md, draft PRs included, so ask as a separate question from step 5: "Post this to <destination>?" Wait for a yes.
+Writing the text anywhere another person can see it is the send, draft PRs included. That is a Hard Stop in CLAUDE.md, so ask as a separate AskUserQuestion dialog from step 5: "Post this to <destination>?" Wait for a yes.
 
 After the text is in place, delete the scratch file in the same turn. Don't delete it before approval. If the delete is blocked, give the user the path and the `rm` command.

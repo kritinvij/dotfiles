@@ -4,7 +4,7 @@ description: Rules for changing Claude Code configuration. Use when editing ~/.c
 type: process
 ---
 
-All Claude config lives at user scope. Never write project scope.
+All Claude config lives at user scope, in `~/.claude/` and `~/.claude.json`. Never write project scope, even when a plugin skill suggests a project `.claude/settings.json`.
 
 | Config | Where |
 |---|---|

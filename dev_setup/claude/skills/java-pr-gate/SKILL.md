@@ -10,11 +10,13 @@ Never push until steps 1 and 2 pass. Steps 3 and 4 must pass before the PR is ma
 
 ## Keep every step small
 
-Each Gradle call targets the smallest unit the change touches: a test class, then a module. Never run `clean`, an unscoped `./gradlew build` or `./gradlew test`, or `claude-gradle-gate`, which runs every test. A clean build is needed only when the build cache is stale, such as after a Gradle or plugin upgrade.
+Each Gradle call targets the smallest unit the change touches: a test class, then a module. Never run `clean`, an unscoped `./gradlew test`, or `claude-gradle-gate`, which runs every test. Never run an unscoped `./gradlew build`, except `./gradlew spotlessApply build -x test` for a root build-file change in step 1. A clean build is needed only when the build cache is stale, such as after a Gradle or plugin upgrade.
 
-A step that can't be scoped and runs over 3 minutes moves to after the PR opens as a draft. Report its result before the PR is marked ready.
+GIT_WORKFLOW.md step 9 holds the rule for a step that can't be scoped and runs over 3 minutes.
 
 ## 1. Format and build the changed modules
+
+This step is also the compile and lint that GIT_WORKFLOW.md step 5 requires on each commit.
 
 Find the changed modules. Each changed file belongs to the nearest directory above it that holds a `build.gradle`. A file with no module directory above it maps to the root project.
 
@@ -33,7 +35,7 @@ Then, for each changed module:
 
 ## 2. Relevant tests
 
-Start Rancher Desktop first, because the tests use Testcontainers. Then run only the relevant test classes, as GIT_WORKFLOW.md step 9 defines them, inside their own module.
+Rancher Desktop must be running (ENV.md), because the tests use Testcontainers. Then run only the relevant test classes, as GIT_WORKFLOW.md step 9 defines them, inside their own module.
 
 ```bash
 ./gradlew :<module>:test --tests '<FullyQualifiedTestClass>'
@@ -46,7 +48,7 @@ An unscoped `test --tests` applies the filter in every module, and a module with
 Run the `SonarQube:sonar-local-check` skill on the repo root as a background command, so step 5 runs while it scans. It runs a full `./gradlew sonar` scan against a local SonarQube server with the repo's SonarCloud profile, so it matches what SonarCloud reports on the PR. A warm run takes about 2 minutes, and a cold Gradle cache can take 5.
 
 - Exit 0 means no new issues. Exit 1 lists new issues as `path:line rule severity message`. Fix each one, or say why it stays, then rerun.
-- Exit 2 is a setup error. It needs Rancher Desktop running with `docker info` passing, and `SONARQUBE_TOKEN` exported in `~/.zshrc`.
+- Exit 2 is a setup error. It needs Rancher Desktop running (ENV.md) and `SONARQUBE_TOKEN` exported in `~/.zshrc`.
 
 If the scan is still running when the PR is otherwise ready, open it as a draft and let the scan finish. Fix any new issue in a new commit.
 

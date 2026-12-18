@@ -1,6 +1,6 @@
 # Writing Style
 
-These rules cover text for anyone other than the user: Slack, GitHub PR text and review replies, Jira, Confluence, design docs, Google Docs, and email. Every such draft goes through the `ship-writing` skill, a short Slack reply included. Chat replies follow CLAUDE.md. Commit messages follow GIT_WORKFLOW.md, "Committing". A repo's own style guide or doc-lint wins where stricter or more specific.
+These rules cover text for anyone other than the user: Slack, GitHub PR text and review replies, Jira, Confluence, design docs, Google Docs, and email. Every such draft goes through the `ship-writing` skill, a short Slack reply included. The one exception is a one-line "Fixed in `<sha>`" review reply (GIT_WORKFLOW.md, "Review threads"). Every other review reply stays in the loop. Chat replies follow CLAUDE.md. Commit messages follow GIT_WORKFLOW.md, "Committing". A repo's own style guide or doc-lint wins where stricter or more specific.
 
 Every rule is mandatory, and each **Test** is a required check. A draft that fails a test is not finished.
 
@@ -71,7 +71,7 @@ State how things are now, and state decisions as facts.
 
 The first sentence of a doc, section, paragraph, email, or reply carries the answer, decision, or ask. Give only the context the reader needs to accept it, and link the rest.
 
-**Test.** Read only the first sentence of each unit. It states the point, not a setup. A doc opens with a commitment verb ("proposes", "decides", "replaces"), not "examines" or "explores". A design doc opens with its TL;DR. A yes-or-no question gets "Yes" or "No" first.
+**Test.** Read only the first sentence of each unit. It states the point, not a setup. A doc opens with a commitment verb ("proposes", "decides", "replaces"), not "examines" or "explores". A design doc opens with its TL;DR.
 
 ## No warm-up, no wind-down
 

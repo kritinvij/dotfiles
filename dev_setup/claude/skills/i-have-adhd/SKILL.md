@@ -5,7 +5,7 @@ license: MIT
 metadata:
   tags: "ADHD, Output Style, Productivity, Formatting"
   category: "productivity"
-  source: "github.com/ayghri/i-have-adhd, merged into CLAUDE.md at 658a9d0f (2026-12-10)"
+  source: "github.com/ayghri/i-have-adhd"
 ---
 
 # i-have-adhd
@@ -14,6 +14,6 @@ The ADHD reply rules are on by default, and their only home is `~/.claude/CLAUDE
 
 When the user invokes this skill:
 
-1. Delete `~/.claude/adhd-state/<session-id>.off` if it exists. The session ID is the folder directly above `scratchpad` in this session's scratchpad path.
+1. Restore the rules by deleting this session's `.off` marker, as CLAUDE.md, "Chat replies", describes.
 2. Confirm in one line: "ADHD mode is on."
 3. Follow the Content rules in CLAUDE.md again for the rest of the session.

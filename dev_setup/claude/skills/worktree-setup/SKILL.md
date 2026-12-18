@@ -6,28 +6,16 @@ type: process
 
 **When this applies:** starting any work that requires a new branch or switching branches.
 
-## Rules
-
-- The main checkout stays on `main`. Its only git writes are the update in `~/.claude/GIT_WORKFLOW.md` step 1.
-- Never create a branch with `git checkout -b` or `git switch -c` there. `git worktree add -b` below is the one way to create a branch.
+The main checkout stays on main, and `git worktree add -b` below is the one way to create a branch. `~/.claude/GIT_WORKFLOW.md` steps 1 and 7 hold the update and sync steps.
 
 ## Setup
 
+The location is `.worktrees/` in the main checkout, unless REPOS.md names another for that repo.
+
 ```bash
 # From main checkout
-git worktree add .worktrees/<branch-name> -b <branch-name>
-cd .worktrees/<branch-name>
-
-# The global excludesFile already ignores .worktrees/; add it only if git doesn't ignore it yet
-git check-ignore -q .worktrees/ || echo ".worktrees/" >> "$(git config --get core.excludesFile)"
+git worktree add <location>/<branch-name> -b <branch-name>
+cd <location>/<branch-name>
 ```
 
 Branch name format: `<type>/<jira-ticket>-<short-description>`, lowercase with hyphens. Include the ticket when one exists, and keep the description under 40 characters. The worktree directory matches the branch name.
-
-## Before Starting Code Changes
-
-From the worktree, sync with upstream:
-
-```bash
-git fetch origin && git rebase origin/main
-```

@@ -7,10 +7,7 @@ description: Read what the user has open in Chrome through osascript. Use when a
 
 This skill reads the user's open Chrome tabs through `osascript`. It returns tab titles, URLs, and page text, not pixels. It needs no confirmation because it only reads.
 
-## Setup, done once by the user
-
-1. Chrome > View > Developer > Allow JavaScript from Apple Events.
-2. System Settings > Privacy & Security > Automation lets the terminal app control Google Chrome.
+Needs Chrome's Allow JavaScript from Apple Events.
 
 ## Profile rule
 
@@ -40,20 +37,12 @@ osascript -e 'tell application "Google Chrome"
 end tell'
 ```
 
-Read page text from one tab in that window with `execute javascript`. Match the tab by URL, not by index, because indexes shift:
-
-```bash
-osascript -e 'tell application "Google Chrome"
-  repeat with w in windows
-    if (count of (tabs of w whose title contains "<work-email>")) > 0 then return execute (first tab of w whose URL contains "<fragment>") javascript "document.body.innerText"
-  end repeat
-end tell'
-```
+Read page text from one tab in that window by swapping the `return` expression for the personal-profile one above, `execute (first tab of w whose URL contains "<fragment>") javascript "document.body.innerText"`. Match the tab by URL, not by index, because indexes shift.
 
 Prefer `innerText` over screenshots. A page that loads late may return empty text, so wait a few seconds and read again.
 
 ## Limits
 
-- Pixel screenshots need Screen Recording permission for the terminal app. This is not verified.
+- Pixel screenshots need Screen Recording permission for the terminal app.
 - Text inside iframes, canvases, and shadow DOM may not appear in `document.body.innerText`.
 - Page text can hold learner or employee data. Quote the minimum, and never paste names, emails, or IDs into a ticket, chat, or document.

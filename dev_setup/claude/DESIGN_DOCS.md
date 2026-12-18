@@ -1,10 +1,6 @@
 # Design Docs
 
-Every rule in this file is mandatory, and each **Test** is a required check.
-
 For design docs, ADRs, RFCs, and any doc with several readers over time. Read this before drafting or reviewing one. It builds on `~/.claude/WRITING.md`, which covers sentences, paragraphs, formatting, and evidence. The team's template and a repo's doc conventions win where they're more specific.
-
-Same format as `WRITING.md`: principles and tests, independent of topic.
 
 **Overall principle.** Write as if explaining the decision to a colleague, not filling in a template. State the problem before the decision. **Test:** if a section reads like a filled-in checklist, rewrite it as reasoning.
 
@@ -12,15 +8,11 @@ Same format as `WRITING.md`: principles and tests, independent of topic.
 
 **Principle.** The doc is as long as the decision needs. A one-way, cross-team change earns a full doc. A reversible change inside one team fits on one page. The body holds the reasoning. Raw data, long tables, and history go in an appendix or a link.
 
-**Why.** Reviewers read the first page closely and skim the rest. A long body hides the one tradeoff they needed to judge.
-
-**Test.** Could a reviewer read the body in 10 minutes? If not, move detail to the appendix until they can. Could any section lose half its sentences and still carry its point? If so, cut them.
+**Test.** Could a reviewer read the body in 10 minutes? If not, move detail to the appendix until they can. Then apply WRITING.md, "Length matches the question", to each section.
 
 ## The summary carries the decision
 
 **Principle.** The doc opens with a `TL;DR:` of at most 3 sentences: the problem, the decision, and its main cost.
-
-**Why.** Many readers see only the summary. It has to be enough for them to agree, object, or route the doc to someone else.
 
 **Test.** Show only the TL;DR to someone who hasn't seen the doc. Can they say what's being decided and what it costs?
 
@@ -84,9 +76,7 @@ These labels are fragments by design. A readability grader flagging these labels
 
 **Principle.** A design doc records a decision at one point in time, so it links as little as possible. Each link it keeps points at a pinned version, not a path that changes. Living docs, like references, READMEs, and guides, do the opposite. They link each other by path, so a broken link forces an update. They link a design doc only by a pinned version, or they copy the fact in.
 
-**Why.** A moving link in a record drifts until it points at something that contradicts the decision. A pinned link in a living doc goes stale without anyone noticing.
-
-**Test.** For each link, ask whether the source records a moment or tracks the present. A record links only when the reader must see the exact thing, and pins it. A link to something not yet merged can't be pinned yet. Name it in prose now and pin it after it merges.
+**Test.** For each link, ask whether the source records a moment or tracks the present. A record links only when the reader must see the exact thing, and pins it. A link to something not yet merged can't be pinned yet. Cite it as `PR #<n>` while it is open, and pin the merged doc link after the merge.
 
 ---
 

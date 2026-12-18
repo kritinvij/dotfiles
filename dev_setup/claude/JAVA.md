@@ -5,11 +5,11 @@ Read this before any work in a repo with `build.gradle` or `settings.gradle`. Th
 ## Environment
 
 - `JAVA_HOME` is Zulu 21 (`/Library/Java/JavaVirtualMachines/zulu-21.jdk`), and Java repos pin the IntelliJ SDK `zulu-21`.
-- Integration tests use Testcontainers, so start Rancher Desktop before any Gradle test run, a PR review included.
+- Integration tests use Testcontainers, so Rancher Desktop must be running before any Gradle test run, a PR review included (ENV.md).
 
 ## On each commit
 
-Run `./gradlew :<module>:compileJava :<module>:compileTestJava :<module>:spotlessCheck` for each changed module, plus the relevant test classes from GIT_WORKFLOW.md step 9 with `./gradlew :<module>:test --tests '<FullyQualifiedTestClass>'`. The `java-pr-gate` skill, step 1, says how to find the modules.
+Run `java-pr-gate` steps 1 and 2.
 
 ## Before each push and each PR
 
