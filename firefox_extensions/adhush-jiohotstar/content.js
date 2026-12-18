@@ -21,16 +21,21 @@
     // (c) aria-label rule, checked only inside player containers.
     ariaLabelPattern: /\bad\b/i,
     playerSelector: '[class*="player" i], [data-testid*="player" i]',
+    // The player's own unmute button. Seen live on hotstar.com 2026-12: data-testid "volume", aria-label "Unmute" while muted.
+    unmuteButtonSelector: 'button[data-testid="volume"][aria-label="Unmute"]',
     // Buttons the extension clicks. Binge buttons must sit inside a player container.
+    // Next Episode is never clicked: it is always laid out in the player, and the user starts episodes.
     skipAdPattern: /^Skip Ads?$/i,
-    bingePattern: /^(Skip Intro|Skip Recap|Skip Credits|Next Episode|Play Next|Watch Next)$/i,
+    bingePattern: /^(Skip Intro|Skip Recap|Skip Credits)$/i,
   };
 
   const TAG = "[adhush]";
   const THROTTLE_MS = 200;
   const POLL_MS = 500;
   const CLICK_COOLDOWN_MS = 1500;
-  const FAST_RATES = [16, 8, 4];
+  // Fallback rates, highest first. Browsers may cap playbackRate below 40, so a rejected rate drops the cap.
+  const FAST_RATES = [40, 16, 8, 4];
+  let rateCap = FAST_RATES[0];
   // Fast-forward keeps at least this many real seconds of ad left, so it slows to 1x before the end.
   const EASE_OUT_S = 0.5;
   // Longer videos are treated as the show, never fast-forwarded.
@@ -56,13 +61,41 @@
   // video -> { prior, expected, userChanged, priorRate, fastRate }. Holds state only for the current ad.
   const tracked = new Map();
   const hooked = new WeakSet();
-  // Videos the user muted during content. Auto-unmute leaves these alone until the user unmutes.
-  let userMuted = new WeakSet();
+  // Auto-unmute attempts per video since content last started (ad end or new load).
+  // The player can re-mute a fresh title, so a few retries are allowed. They stop after
+  // UNMUTE_WINDOW_MS or an m key press, so a later mute with m is never undone.
+  // One try only: the player or Firefox may undo the unmute, and more tries only loop.
+  const MAX_UNMUTE_TRIES = 1;
+  const UNMUTE_WINDOW_MS = 15000;
+  let unmuteTries = new WeakMap();
+  let contentStartAt = 0;
+  let muteKeyPressed = false;
   // Videos where Firefox paused playback after a script unmute (autoplay policy).
   let unmuteBlocked = new WeakSet();
 
   for (const type of ["pointerdown", "keydown"]) {
     document.addEventListener(type, () => { lastGestureAt = performance.now(); }, { capture: true });
+  }
+
+  // The player's own m (mute) and f (fullscreen) shortcuts re-render the player and can flip mute.
+  // For a moment after them the extension leaves mute alone, so it never fights the user.
+  const HANDS_OFF_MS = 1500;
+  let handsOffUntil = -Infinity;
+  const handsOff = () => performance.now() < handsOffUntil;
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "m" || e.key === "M") muteKeyPressed = true;
+    if (e.key === "m" || e.key === "M" || e.key === "f" || e.key === "F") {
+      handsOffUntil = performance.now() + HANDS_OFF_MS;
+    }
+  }, { capture: true });
+  document.addEventListener("fullscreenchange", () => {
+    handsOffUntil = performance.now() + HANDS_OFF_MS;
+  });
+
+  // True once the user has clicked or pressed a key on this page load.
+  function hasUserActivation() {
+    return navigator.userActivation ? navigator.userActivation.hasBeenActive : lastGestureAt > -Infinity;
   }
 
   function isVisible(el) {
@@ -159,14 +192,19 @@
       const state = tracked.get(video);
       if (state) syncUserChange(video, state);
       if (adActive) return;
-      if (!video.muted) {
-        userMuted.delete(video);
-        unmuteBlocked.delete(video);
-      } else if (performance.now() - lastGestureAt < GESTURE_WINDOW_MS) {
-        userMuted.add(video);
-        console.debug(TAG, "user muted content, auto-unmute paused for this video");
-      }
+      if (!video.muted) unmuteBlocked.delete(video);
     });
+    // A new episode or movie must start audible, so a mute from the last title never carries over.
+    for (const type of ["loadstart", "emptied"]) {
+      video.addEventListener(type, () => {
+        unmuteTries.delete(video);
+        contentStartAt = performance.now();
+        muteKeyPressed = false;
+        unmuteBlocked.delete(video);
+        scheduleCheck();
+      });
+    }
+    video.addEventListener("playing", scheduleCheck);
     // timeupdate fires about every 250 ms, finer than the main loop, so the ease-out stays on time.
     video.addEventListener("timeupdate", () => {
       const state = tracked.get(video);
@@ -176,12 +214,17 @@
 
   // Unmutes playing content the player started muted, unless the user muted it.
   function applyAutoUnmute() {
-    if (performance.now() - lastAdSeenAt < AD_QUIET_MS) return;
+    if (performance.now() - lastAdSeenAt < AD_QUIET_MS || handsOff()) return;
+    if (muteKeyPressed || performance.now() - contentStartAt > UNMUTE_WINDOW_MS) return;
     for (const video of document.querySelectorAll("video")) {
       hookVideo(video);
-      if (video.paused || !video.muted || userMuted.has(video) || unmuteBlocked.has(video)) continue;
+      if (video.paused || !video.muted || (unmuteTries.get(video) || 0) >= MAX_UNMUTE_TRIES || unmuteBlocked.has(video)) continue;
       console.debug(TAG, "content playing muted, unmuting");
-      video.muted = false;
+      // The player's own button keeps its icon and internal mute state in step with the video.
+      const unmuteBtn = document.querySelector(SIGNALS.unmuteButtonSelector);
+      if (unmuteBtn) unmuteBtn.click();
+      else video.muted = false;
+      unmuteTries.set(video, (unmuteTries.get(video) || 0) + 1);
       // Firefox may pause media that a script unmutes without a user gesture.
       setTimeout(() => {
         if (!video.paused) return;
@@ -208,7 +251,7 @@
     const remaining = video.duration - video.currentTime;
     // The show's own video waits beside the ad; only a short, playing video is the ad.
     if (video.paused || video.duration > MAX_AD_S) return;
-    const want = Math.floor(Math.max(1, Math.min(FAST_RATES[0], remaining / EASE_OUT_S)));
+    const want = Math.floor(Math.max(1, Math.min(rateCap, remaining / EASE_OUT_S)));
     if (state.fastRate === want && video.playbackRate === want) return;
     for (const rate of [want, ...FAST_RATES.filter((r) => r < want)]) {
       try {
@@ -217,7 +260,8 @@
         console.debug(TAG, "fast-forward rate", rate, "remaining =", remaining.toFixed(2));
         return;
       } catch {
-        // Browser rejected this rate; try the next lower one.
+        // Browser rejected this rate; remember it as too high and try the next lower one.
+        rateCap = Math.min(rateCap, rate - 1);
       }
     }
   }
@@ -265,7 +309,7 @@
       if (settings.adFastForward) fastForward(video, state);
       unstickAdEnd(video, state);
       // Skip if already muted or the user changed mute; this prevents re-mute loops.
-      if (!settings.adMute || state.userChanged || video.muted) continue;
+      if (!settings.adMute || state.userChanged || video.muted || handsOff()) continue;
       state.expected = true;
       video.muted = true;
     }
@@ -317,7 +361,9 @@
 
   // A manual mute holds only until the next ad/content switch.
   function resetUserMute() {
-    userMuted = new WeakSet();
+    unmuteTries = new WeakMap();
+    contentStartAt = performance.now();
+    muteKeyPressed = false;
     unmuteBlocked = new WeakSet();
   }
 
@@ -451,7 +497,9 @@
 
   function applyAudio() {
     const wanted = settings.nightMode || settings.dialogueBoost;
-    if (wanted) {
+    // Capturing a video routes its sound through the AudioContext for good. Before any click or key
+    // press the context stays suspended, so the show would play silent. Wait for the first gesture.
+    if (wanted && hasUserActivation()) {
       for (const video of document.querySelectorAll("video")) {
         // Wait for playback: by then the user has clicked play, so the context may start.
         if (graphs.has(video) || video.paused || adActive) continue;
