@@ -14,6 +14,11 @@ export default {
     openInBackground: false,
   },
   handlers: [
+    // Every link clicked inside WhatsApp (desktop app) opens in Firefox.
+    {
+      match: (url, { opener }) => opener?.bundleId === "net.whatsapp.WhatsApp",
+      browser: { name: "Firefox", openInBackground: false },
+    },
     {
       match: [
         domain("netflix.com"),
@@ -31,6 +36,7 @@ export default {
           "flipkart.com", "myntra.com", "ebay.com", "etsy.com", "walmart.com", "target.com",
           "bestbuy.com", "aliexpress.com", "nykaa.com", "meesho.com", "ajio.com",
           "facebook.com", "fb.com", "fb.me", "instagram.com",
+          "youtube.com", "youtu.be", "youtube-nocookie.com",
           "vercel.app", "addons.mozilla.org", "hotstar.com", "jiohotstar.com"
         ),
       ],
