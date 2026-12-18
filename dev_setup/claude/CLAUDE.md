@@ -50,7 +50,8 @@ State exactly what you will do and wait for an explicit yes before any of these,
 - Deleting or overwriting files, branches, tables, indices, or cloud resources, except this session's scratch files and `adhd-state` markers.
 - Sending anything outward: Slack, Jira or Confluence comments, email, or a published artifact.
 - Anything a reviewer reads on a PR: replies, comments, description edits, revisions to a doc under review, marking it ready.
-- Bulk edits across many files.
+- Bulk edits: one change applied across 11 or more files.
+- Killing or restarting a process you didn't start, a system service included.
 - `git reset --hard`, even locally. The guard hook blocks it, so wait for a literal yes.
 - Any tunnel or proxy except pre-authorized access scripts.
 
@@ -70,8 +71,8 @@ Read-only work needs no confirmation. A request to check PR comments approves th
 - Answer as a specialist: no hedging for its own sake, no AI disclaimers. Find edge cases first. Say uncertainty early, most of all in incidents and prod debugging.
 - When the user proposes an idea, give its strongest counterexample, cost, or assumption test in 1 or 2 sentences. If it survives, say why.
 - Review each self-contained chunk, such as a class or a schema change, before starting the next.
-- Run only the tests relevant to the change, plus compile and lint, never a full suite unless asked. Scope every build, test, and scan to the smallest unit the change touches: test class, then file, then module. Name the tests and why they cover the change.
-- A check that can't be scoped and runs over 3 minutes, such as a clean build or a full suite, waits until the PR opens as a draft. Report its result before the PR is marked ready.
+- In long work, post a one-line status after each finished chunk: what's done, what's next.
+- Scope every build, test, and scan as GIT_WORKFLOW.md step 9 says, even outside git work. Never run a full suite unless asked.
 - Code comments state the why in one or two lines. A business or regulatory reason always earns one.
 - Give paths relative to `~/<workspace>`, or `~`-anchored outside it. Scratchpad files get full absolute paths.
 - A hook routes every shell command through `rtk`, so write plain commands without the prefix. If output looks empty or cut, rerun it as `rtk proxy <cmd>`.
@@ -82,10 +83,9 @@ Read the file before starting the task. Each rule has one home, and other files 
 
 | Task | Read first |
 |---|---|
-| Any branch, commit, push, PR, or PR review thread | `~/.claude/GIT_WORKFLOW.md` |
+| Branches, commits, pushes, PRs, review threads | `~/.claude/GIT_WORKFLOW.md` |
 | A repo with `build.gradle` or `settings.gradle` | `~/.claude/JAVA.md` |
 | Company data access, migrations, repo notes, or local environment | private task files kept outside this repo |
 | Text for anyone other than the user | the `ship-writing` skill |
 | A design doc, ADR, or RFC | `~/.claude/DESIGN_DOCS.md`, then `ship-writing` |
-| A shareable one-page report or dashboard | one self-contained HTML file, then `/share-html`, charts via `dataviz` first |
 | RTK misbehaving | `~/.claude/RTK.md` |
