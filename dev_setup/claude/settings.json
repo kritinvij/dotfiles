@@ -6,7 +6,11 @@
     "ENABLE_TOOL_SEARCH": "true",
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
     "DISABLE_TELEMETRY": "1",
-    "DISABLE_ERROR_REPORTING": "1"
+    "DISABLE_ERROR_REPORTING": "1",
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false",
+    "CLAUDE_CODE_DISABLE_ARTIFACT": "1",
+    "CLAUDE_CODE_DISABLE_WORKFLOWS": "1",
+    "CLAUDE_CODE_DISABLE_CRON": "1"
   },
   "permissions": {
     "allow": [
@@ -18,7 +22,13 @@
       "WebFetch(*)",
       "Skill(*)",
       "mcp__claude_ai_Claude_Docs__batch",
-      "mcp__claude_ai_Claude_Docs__update"
+      "mcp__claude_ai_Claude_Docs__update",
+      "mcp__slack__slack-mirror__slack_read_channel",
+      "mcp__slack__slack-mirror__slack_read_thread",
+      "mcp__slack__slack-mirror__slack_search_channels",
+      "mcp__slack__slack-mirror__slack_search_public",
+      "mcp__slack__slack-mirror__slack_search_public_and_private",
+      "mcp__slack__slack-mirror__slack_search_users"
     ],
     "defaultMode": "auto"
   },
@@ -29,7 +39,19 @@
     "anthropic-skills:pdf": "off",
     "anthropic-skills:pptx": "off",
     "anthropic-skills:xlsx": "off",
-    "anthropic-skills:docs": "off"
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:deep-research": "off",
+    "anthropic-skills:built-in-browser": "off",
+    "anthropic-skills:google-workspace": "off",
+    "dataviz": "name-only",
+    "claude-api": "off",
+    "schedule": "off",
+    "loop": "off",
+    "run": "off",
+    "plugin-authoring": "off",
+    "keybindings-help": "off",
+    "chrome-browser": "off"
   },
   "hooks": {
     "PostToolUse": [
@@ -134,8 +156,28 @@
     "command": "bash $HOME/.claude/statusline-command.sh"
   },
   "enabledPlugins": {},
+  "extraKnownMarketplaces": {
+    "nx-claude-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "nrwl/nx-ai-agents-config"
+      }
+    },
+    "crit": {
+      "source": {
+        "source": "github",
+        "repo": "tomasz-tomczyk/crit",
+        "ref": "v0.24.0"
+      }
+    }
+  },
   "alwaysThinkingEnabled": true,
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "showThinkingSummaries": true,
   "theme": "dark-daltonized",

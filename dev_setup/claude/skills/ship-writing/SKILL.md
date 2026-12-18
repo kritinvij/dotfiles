@@ -48,6 +48,8 @@ Then stop and say so. Name the score range and the kind of nit later rounds kept
 
 ## 4. Self-audit what the linter can't check
 
+Check facts first. Every number, name, path, and claim must trace to tool output, code, or a source read this session. Fix or cut any that doesn't, and recheck one that came from before a context summary.
+
 The linter catches banned phrases, dash and semicolon density, and frontmatter shape. Run every **Test** in `~/.claude/WRITING.md` in order, plus the destination note. For a design doc, also run every test in DESIGN_DOCS.md and walk "What the doc has to answer" item by item.
 
 Run these WRITING.md tests first, on every section, because they catch the worst failures: "The first sentence stands alone", "No warm-up, no wind-down", "One idea per sentence" (the sentence-length cap), "Cut the padding inside a sentence", and "Reread after every edit". Expect the cut pass to shrink the draft by a fifth or more. If it didn't shrink, do the pass again.

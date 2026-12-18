@@ -1,6 +1,6 @@
 ---
 name: chrome-screens
-description: See what the user has open in Chrome by reading tabs through osascript. Use when the user asks you to look at their screen, a page, a tab, or a Chrome window, or when a task needs the text of a page they already have open. Reads only the <work-email> Chrome profile.
+description: Read what the user has open in Chrome through osascript. Use when asked to look at their screen, a page, or a tab, or when a task needs text from an open page. Reads the <work-email> profile, plus one personal-profile tab when the user names its URL.
 ---
 
 # Chrome screens
@@ -14,7 +14,19 @@ This skill reads the user's open Chrome tabs through `osascript`. It returns tab
 
 ## Profile rule
 
-Only read the <work-email> profile. AppleScript windows have no profile property, so the code can't filter by profile. Find that profile's windows by a tab whose title contains <work-email>, such as Gmail. Never read, print, or act on any other window's tabs.
+By default, read only the <work-email> profile. AppleScript windows have no profile property, so the code can't filter by profile. Find that profile's windows by a tab whose title contains <work-email>, such as Gmail. Never read, print, or act on any other window's tabs, except under the personal-profile exception below.
+
+### Personal-profile exception
+
+When the user names a specific URL open in their personal profile and asks you to read it, read that one tab only. Match it by URL across all windows. Never list the personal profile's other tabs or windows. Redact passwords, keys, and Wi-Fi passphrases from anything you quote.
+
+```bash
+osascript -e 'tell application "Google Chrome"
+  repeat with w in windows
+    if (count of (tabs of w whose URL contains "<fragment>")) > 0 then return execute (first tab of w whose URL contains "<fragment>") javascript "document.body.innerText"
+  end repeat
+end tell'
+```
 
 ## Commands
 

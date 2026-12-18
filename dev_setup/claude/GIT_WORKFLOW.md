@@ -10,7 +10,7 @@ Read this before any branch, commit, squash, push, PR, or review-thread work. Ev
 
 ## Committing
 
-4. Write the message with the `commit-standards` skill.
+4. Write the message in the style of the repo's recent `git log`.
 5. On each commit, run the relevant tests from step 9, plus a compile and lint.
 6. Before adding a pattern to a repo `.gitignore`, check `git config --get core.excludesFile` and that file. Skip any pattern it already covers.
 
@@ -18,14 +18,14 @@ Read this before any branch, commit, squash, push, PR, or review-thread work. Ev
 
 7. Check the branch against the latest main: `git fetch origin && git merge-base --is-ancestor origin/main HEAD`. If it fails, rebase on `origin/main` inside the worktree. Repeat the check after the tests and the squash, and right before the push.
 8. When a rebase conflicts, read both sides and understand the change before resolving it. Don't default to "ours" or "theirs".
-9. Run the tests relevant to the branch's changes, as CLAUDE.md requires, and read the output.
+9. Run the tests relevant to the branch's changes, as CLAUDE.md requires, and read the output. For "complete tests" or a "full test suite", cover unit, regression, edge case, mutation, blackbox, and end-to-end tests, plus any other fitting type, and say which you skipped and why.
    - Java: the changed test classes, plus the test classes for each changed main class. The `java-pr-gate` skill runs them with the build and Sonar.
    - web: `yarn test:changed`, which runs the Jest tests related to files changed since the merge base.
    - Python repos: `pytest` on the test files that cover the changed modules.
    - Any other repo: the test files that import or cover the changed files.
 10. Squash into one commit with `git reset --soft "$(git merge-base HEAD origin/main)"`. Never reset to `origin/main` itself, because a fetch in another worktree moves it. Then check that `git diff --name-only origin/main` lists only the branch's own files.
 11. Push, then open the PR with the `pr-description` skill, linked to its Jira tickets.
-12. Report the PR as raised, with its link and draft or review state, as CLAUDE.md requires.
+12. Right after any PR opens, by any route, tell the user its link and whether it is draft or ready, read from `gh pr view <pr> --json isDraft,state,url`. Tell the user in chat about deploy-order risks, such as a migration that must land before its app release. Keep them out of PR text.
 
 ## After the PR is open
 
@@ -52,6 +52,8 @@ Run this when the user asks to check PR comments, and before every new commit on
 5. Run the tests relevant to the fixes, as in step 9 of "Before opening a PR", plus lint, then push. In a Java repo, also finish the SonarCloud step of `java-pr-gate`.
 6. Reply once in each thread, inline. A fixed finding gets a one-line "Fixed in `<sha>`". A declined finding gets a one-line reason, drafted and approved as below. Never post a top-level summary comment. Resolve each thread right after its reply posts. A top-level comment has no thread, so reply, then hide it with the Resolved reason.
 7. Report the result per PR, with links.
+
+Never end a review or reply with the review-pr footer `🤖 AI-drafted, human-selected · review-pr`.
 
 The request to check comments approves the fix path in steps 5 and 6: pushing to the open PR, posting one-line "Fixed in `<sha>`" replies, resolving those threads, and hiding answered top-level comments as Resolved. A decline, a reply that says more than the fix, a new PR, a description edit, or a deletion is still a Hard Stop. Draft it through `ship-writing`, show it next to its finding, and wait.
 

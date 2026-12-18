@@ -29,21 +29,15 @@ Start Rancher Desktop first, because the tests use Testcontainers. Then run only
 
 ## 3. Local Sonar check
 
-Run `analyze_code_snippet` from the `SonarQube` MCP server on every Java file in the PR's diff: `git diff --name-only origin/main...HEAD -- '*.java'`. That includes test files and files whose only change is a deletion, not just the files this push touches.
+Run `python3 ~/.claude/scripts/sonar_run.py <repo> <org>_<repo-name>`. The SonarQube MCP is off in Claude Code, so this script is the only route. It starts the pinned SonarQube image in Docker and analyzes every Java file in `git diff --name-only origin/main...HEAD -- '*.java'`, test files included. Append file paths to rerun only those files.
 
-- Send each file's full text as `codeSnippet` and its repo-relative path as `filePath`. Pass `language: java`, `scope: MAIN` or `TEST`, and `projectKey: <org>_<repo-name>`.
-- Hand the per-file runs to a sonnet sub-agent, with the file list and the changed line ranges from `git diff -U0 origin/main...HEAD`.
-- Fix each finding on the PR's changed lines, or say why you skipped it. Ignore S1598.
-- Snippet mode can't see `package-info` null annotations, so step 6 must confirm null-contract rules.
-- A call can return "Server initialization is taking longer than expected" while the analyzers load. Rerun those files.
-
-The MCP server runs as a Docker container. It needs Rancher Desktop running with `docker info` passing, and `SONARQUBE_TOKEN` exported in `~/.zshrc`. The active context is `default`, which reaches Rancher's engine. `claude mcp list` must show `SonarQube` as connected. The plugin mounts only the directory the session started in, so a repo outside it needs a session started at its root.
-
-A session caches a failed connection for 15 minutes, even after Docker comes back. Then run the fallback from the repo, which starts the same pinned image: `python3 ~/.claude/scripts/sonar_run.py <repo> <org>_<repo-name>`.
+- Fix each finding on the PR's changed lines, from `git diff -U0 origin/main...HEAD`, or say why you skipped it. Ignore S1598.
+- Snippet analysis can't see `package-info` null annotations, so step 6 must confirm null-contract rules.
+- It needs Rancher Desktop running with `docker info` passing, and `SONARQUBE_TOKEN` exported in `~/.zshrc`. The active Docker context is `default`, which reaches Rancher's engine.
 
 ## 4. Record the check
 
-The `sonar-before-pr.sh` hook blocks `gh pr create` until the check is recorded for HEAD. A full fallback run records it. After an MCP run, record it with `python3 ~/.claude/scripts/sonar_run.py --mark <repo>`. A new commit needs a new record.
+The `sonar-before-pr.sh` hook blocks `gh pr create` until the check is recorded for HEAD. A full run with no errors records it. A new commit needs a new record.
 
 ## 5. Auto-review pass, before creating a PR
 
@@ -61,6 +55,10 @@ Review `git diff origin/main...HEAD` against all three, the way the CI auto-revi
 
 ## 6. SonarCloud, after every push
 
-The local check misses rules SonarCloud applies, such as S5778, S5838, S5853, and S2589. Wait for the SonarCloud check to finish. Then query `search_sonar_issues_in_projects` with the PR's `pullRequest` key and `issueStatuses: OPEN, CONFIRMED`.
+The local check misses rules SonarCloud applies, such as S5778, S5838, S5853, and S2589. Wait for the SonarCloud check to finish. Then query its API with the PR number:
+
+```bash
+curl -s -u "$SONARQUBE_TOKEN:" "https://sonarcloud.io/api/issues/search?componentKeys=<org>_<repo-name>&pullRequest=<pr-number>&issueStatuses=OPEN,CONFIRMED&ps=100"
+```
 
 Fix every open issue on the PR's lines before replying "Fixed", resolving a thread, or reporting the push as done.

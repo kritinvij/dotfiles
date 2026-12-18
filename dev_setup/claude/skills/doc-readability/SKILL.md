@@ -1,6 +1,6 @@
 ---
 name: doc-readability
-description: Score Markdown docs (PRD, ADR, RFC, spec) for human readability, with a 20 to 100 score, the top issue, and concrete fixes per doc. Use when someone wants a doc's readability judged ("score this doc", "is this spec too verbose", "does it read like AI slop"), to compare drafts, or for docs a branch adds. With no paths given, it scores the docs the current branch adds or significantly modifies.
+description: Score Markdown docs (PRD, ADR, RFC, spec) for readability from 20 to 100, with the top issue and fixes. Use for "score this doc", "too verbose", "reads like AI slop", comparing drafts, or a branch's new docs, which it scores when no path is given.
 ---
 
 # doc-readability: score docs for reader friction
