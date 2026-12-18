@@ -44,7 +44,7 @@
     "anthropic-skills:deep-research": "off",
     "anthropic-skills:built-in-browser": "off",
     "anthropic-skills:google-workspace": "off",
-    "dataviz": "name-only",
+    "dataviz": "off",
     "claude-api": "off",
     "schedule": "off",
     "loop": "off",

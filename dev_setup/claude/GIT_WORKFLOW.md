@@ -55,10 +55,6 @@ Never end a review or reply with the footer `🤖 AI-drafted, human-selected · 
 
 The request to check comments approves the fix path in steps 5 and 6: pushing to the open PR, posting one-line "Fixed in `<sha>`" replies, resolving those threads, and hiding answered top-level comments as Resolved. A decline, a reply that says more than the fix, a new PR, a description edit, or a deletion is still a Hard Stop. Draft it through `ship-writing`, show it next to its finding, and wait.
 
-## When `git push` stalls
-
-Use the `git-data-api-push` skill.
-
 ## Recovering from a rebase on a pushed branch
 
 Recover with a merge, without asking which approach to use. Don't use `git reset --hard`, `git reset --keep`, or move the ref back, because those discard commits.
