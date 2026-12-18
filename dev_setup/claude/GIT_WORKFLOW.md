@@ -49,7 +49,7 @@ Run this when the user asks to check PR comments, and before every new commit on
    Top-level comments: `gh pr view <pr> --comments`.
 3. List the commits others pushed since your last push, bots included, and read their diffs.
 4. Check each finding against the code or docs. Fix each valid one, and decline the rest with a reason.
-5. Run the tests relevant to the fixes, as in step 9 of "Before opening a PR", plus lint, then push. In a Java repo, also finish the SonarCloud step of `java-pr-gate`.
+5. Run the tests relevant to the fixes, as in step 9 of "Before opening a PR", plus lint, then push. In a Java repo, run `java-pr-gate` steps 1 to 4 first.
 6. Reply once in each thread, inline. A fixed finding gets a one-line "Fixed in `<sha>`". A declined finding gets a one-line reason, drafted and approved as below. Never post a top-level summary comment. Resolve each thread right after its reply posts. A top-level comment has no thread, so reply, then hide it with the Resolved reason.
 7. Report the result per PR, with links.
 

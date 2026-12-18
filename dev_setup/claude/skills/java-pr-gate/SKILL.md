@@ -1,10 +1,10 @@
 ---
 name: java-pr-gate
-description: "Java push and PR gate: format, build without the full suite, the relevant JUnit and integration tests, the local Sonar check, the auto-review pass from reusable-gha-workflows, and SonarCloud after the push. Run before every push and PR in a repo with build.gradle or settings.gradle when Java or build files changed."
+description: "Java push and PR gate: format, build without the full suite, the relevant JUnit and integration tests, the full local Sonar scan, and the auto-review pass from reusable-gha-workflows. Run before every push and PR in a repo with build.gradle or settings.gradle when Java or build files changed."
 type: process
 ---
 
-**When this applies:** the repo has `build.gradle` or `settings.gradle`, and `.java` or build files changed. Run steps 1 to 4 before every push. Add step 5 before creating a PR, and step 6 after every push. `~/.claude/JAVA.md` holds the environment. `~/.claude/GIT_WORKFLOW.md` holds the branch and PR steps, and step 9 there defines the relevant tests.
+**When this applies:** the repo has `build.gradle` or `settings.gradle`, and `.java` or build files changed. Run steps 1 to 4 before every push. Add step 5 before creating a PR. `~/.claude/JAVA.md` holds the environment. `~/.claude/GIT_WORKFLOW.md` holds the branch and PR steps, and step 9 there defines the relevant tests.
 
 Never push until steps 1 to 4 pass.
 
@@ -29,15 +29,14 @@ Start Rancher Desktop first, because the tests use Testcontainers. Then run only
 
 ## 3. Local Sonar check
 
-Run `python3 ~/.claude/scripts/sonar_run.py <repo> <org>_<repo-name>`. The SonarQube MCP is off in Claude Code, so this script is the only route. It starts the pinned SonarQube image in Docker and analyzes every Java file in `git diff --name-only origin/main...HEAD -- '*.java'`, test files included. Append file paths to rerun only those files.
+Run the `SonarQube:sonar-local-check` skill on the repo root. It runs a full `./gradlew sonar` scan against a local SonarQube server with the repo's SonarCloud profile, so it matches what SonarCloud reports on the PR.
 
-- Fix each finding on the PR's changed lines, from `git diff -U0 origin/main...HEAD`, or say why you skipped it. Ignore S1598.
-- Snippet analysis can't see `package-info` null annotations, so step 6 must confirm null-contract rules.
-- It needs Rancher Desktop running with `docker info` passing, and `SONARQUBE_TOKEN` exported in `~/.zshrc`. The active Docker context is `default`, which reaches Rancher's engine.
+- Exit 0 means no new issues. Exit 1 lists new issues as `path:line rule severity message`. Fix each one, or say why it stays, then rerun.
+- Exit 2 is a setup error. It needs Rancher Desktop running with `docker info` passing, and `SONARQUBE_TOKEN` exported in `~/.zshrc`.
 
 ## 4. Record the check
 
-The `sonar-before-pr.sh` hook blocks `gh pr create` until the check is recorded for HEAD. A full run with no errors records it. A new commit needs a new record.
+The `sonar-before-pr.sh` hook blocks `gh pr create` until the check is recorded for HEAD. After an exit-0 run, record it with `python3 ~/.claude/scripts/sonar_run.py --mark <repo>`. A new commit needs a new record.
 
 ## 5. Auto-review pass, before creating a PR
 
@@ -52,13 +51,3 @@ Review `git diff origin/main...HEAD` against all three, the way the CI auto-revi
 - Fix each finding, or document why it stays.
 - If a finding recurs after you addressed it, treat it as a deliberate choice and document it in the PR description.
 - After code changes, rerun steps 1 to 4 for the touched files only.
-
-## 6. SonarCloud, after every push
-
-The local check misses rules SonarCloud applies, such as S5778, S5838, S5853, and S2589. Wait for the SonarCloud check to finish. Then query its API with the PR number:
-
-```bash
-curl -s -u "$SONARQUBE_TOKEN:" "https://sonarcloud.io/api/issues/search?componentKeys=<org>_<repo-name>&pullRequest=<pr-number>&issueStatuses=OPEN,CONFIRMED&ps=100"
-```
-
-Fix every open issue on the PR's lines before replying "Fixed", resolving a thread, or reporting the push as done.

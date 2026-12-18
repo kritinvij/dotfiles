@@ -24,7 +24,7 @@ marker="$HOME/.claude/state/sonar-checked/$(echo -n "$root" | shasum | cut -c1-1
 cat >&2 <<EOF
 BLOCKED: Sonar check has not run for HEAD ($head_sha) in $root.
 Run the java-pr-gate skill before this PR opens. Its steps 1 to 4 run the Sonar check, and step 5 is the review pass.
-After an MCP-run check, record it: python3 ~/.claude/scripts/sonar_run.py --mark $root
-A full fallback run records it by itself. A new commit needs a new record. Then retry gh pr create.
+After an exit-0 sonar-local-check run, record it: python3 ~/.claude/scripts/sonar_run.py --mark $root
+A new commit needs a new record. Then retry gh pr create.
 EOF
 exit 2
