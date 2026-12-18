@@ -1,10 +1,11 @@
 ---
 name: i-have-adhd
-description: 'Turn the ADHD reply shaping back on after "stop adhd mode". The rules themselves live in ~/.claude/CLAUDE.md, "Chat replies", and are on by default in every session. Invoke with /i-have-adhd.'
+description: 'Turn the ADHD reply shaping back on after "stop adhd mode" or "normal mode". The rules live in ~/.claude/CLAUDE.md, "Chat replies", and are on by default. Invoke with /i-have-adhd.'
 license: MIT
 metadata:
   tags: "ADHD, Output Style, Productivity, Formatting"
   category: "productivity"
+  source: "github.com/ayghri/i-have-adhd, merged into CLAUDE.md at 658a9d0f (2026-12-10)"
 ---
 
 # i-have-adhd
