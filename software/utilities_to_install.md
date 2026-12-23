@@ -21,6 +21,7 @@ Command-line tools and some apps live in `dev_setup/Brewfile`. Run `brew bundle 
 | ScreenBrush | Draws on the screen |
 | MeetingBar | Shows calendar meetings in the menu bar |
 | Glance (https://tryglance.app) | Face unlock for the Mac |
+| Respite (https://github.com/aymendn/respite) | Menu bar break reminder with posture and blink nudges |
 
 ## Productivity and media
 
