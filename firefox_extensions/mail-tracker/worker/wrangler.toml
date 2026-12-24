@@ -1,0 +1,11 @@
+name = "readsignal"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "readsignal"
+# Paste the id printed by `npx wrangler d1 create readsignal`.
+database_id = "ecb94f6e-25f2-4d95-8ef3-776b417dade6"
+
+# API_TOKEN is a secret: set it with `npx wrangler secret put API_TOKEN`.

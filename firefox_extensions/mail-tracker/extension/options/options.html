@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ReadSignal settings</title>
+  <style>
+    body { max-width: 560px; margin: 32px auto; font: 14px/1.5 system-ui, sans-serif; color: #202124; }
+    label { display: block; margin: 14px 0 4px; font-weight: 600; }
+    label.check { font-weight: normal; }
+    input[type=url], input[type=password], input[type=number], input[type=text] { width: 100%; box-sizing: border-box; padding: 6px 8px; }
+    .hint { color: #666; font-size: 12px; margin: 2px 0 0; }
+    button { margin-top: 20px; padding: 8px 18px; }
+    #msg { margin-left: 10px; }
+    h2 { margin-top: 28px; font-size: 16px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #202124; color: #e8eaed; }
+      .hint { color: #9aa0a6; }
+      input { background: #303134; color: #e8eaed; border: 1px solid #5f6368; }
+    }
+  </style>
+</head>
+<body>
+  <h1>ReadSignal settings</h1>
+
+  <label for="baseUrl">Worker URL</label>
+  <input id="baseUrl" type="url" placeholder="https://readsignal.your-subdomain.workers.dev">
+  <p class="hint">The URL printed by <code>npx wrangler deploy</code>.</p>
+
+  <label for="token">API token</label>
+  <input id="token" type="password" autocomplete="off">
+  <p class="hint">The same value you set with <code>npx wrangler secret put API_TOKEN</code>.</p>
+
+  <label class="check"><input id="trackByDefault" type="checkbox"> Track new emails by default</label>
+  <label class="check"><input id="trackLinks" type="checkbox"> Track link clicks</label>
+  <label class="check"><input id="blockTrackers" type="checkbox"> Block tracking pixels in emails I receive</label>
+  <label class="check"><input id="notify" type="checkbox"> Show notifications for opens and clicks</label>
+
+  <label for="remindAfterHours">Remind me if not opened after (hours, 0 = off)</label>
+  <input id="remindAfterHours" type="number" min="0" max="720">
+
+  <label for="followUpDays">Remind me if there's no reply after (days, 0 = off)</label>
+  <input id="followUpDays" type="number" min="0" max="60">
+  <p class="hint">Change it per email from the popup. Shortcut: Alt+Shift+T turns tracking on or off for the email you're writing (change it in about:addons, Manage Extension Shortcuts).</p>
+
+  <h2>Bot filtering</h2>
+  <label class="check"><input id="honeypot" type="checkbox"> Add an invisible trap link to catch link scanners</label>
+  <p class="hint">Scanners follow every link, people can't see this one. Off by default: some screen readers may announce it.</p>
+
+  <h2>UTM tags</h2>
+  <label class="check"><input id="utmEnabled" type="checkbox"> Add UTM tags to tracked links</label>
+  <label for="utmDomains">Only for these domains (comma separated)</label>
+  <input id="utmDomains" type="text" placeholder="mysite.com, blog.mysite.com">
+  <p class="hint">Tags include a slug of the subject, so they go only to sites you own.</p>
+  <label for="utmSource">utm_source</label>
+  <input id="utmSource" type="text">
+  <label for="utmMedium">utm_medium</label>
+  <input id="utmMedium" type="text">
+
+  <button id="save">Save</button><span id="msg"></span>
+  <script src="options.js"></script>
+</body>
+</html>

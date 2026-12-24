@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <strong>ReadSignal</strong>
+    <span id="summary"></span>
+    <a href="#" id="options">Settings</a>
+  </header>
+  <div class="filters">
+    <input id="filter" type="search" placeholder="Filter by subject or recipient">
+    <select id="view" aria-label="Show">
+      <option value="all">All</option>
+      <option value="awaiting">Awaiting reply</option>
+      <option value="engaged">Engaged or replied</option>
+      <option value="unopened">Not read</option>
+    </select>
+  </div>
+  <p id="status"></p>
+  <ul id="list"></ul>
+  <script src="popup.js"></script>
+</body>
+</html>

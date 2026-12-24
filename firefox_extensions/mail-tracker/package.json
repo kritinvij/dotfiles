@@ -1,0 +1,15 @@
+{
+  "name": "readsignal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:unit": "node --test test/gmail.test.mjs test/background.test.mjs",
+    "lint": "web-ext lint --source-dir extension"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.0",
+    "web-ext": "^8.0.0",
+    "wrangler": "^4.0.0"
+  }
+}

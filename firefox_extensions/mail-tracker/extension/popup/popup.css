@@ -1,0 +1,43 @@
+body { width: 380px; margin: 0; font: 13px/1.4 system-ui, sans-serif; color: #202124; }
+header { display: flex; gap: 8px; align-items: baseline; padding: 10px 12px; border-bottom: 1px solid #eee; }
+header #summary { flex: 1; color: #666; font-size: 12px; }
+.filters { display: flex; gap: 6px; margin: 8px 12px; }
+#filter { flex: 1; min-width: 0; padding: 6px 8px; }
+.followup { font-size: 11px; }
+#status { margin: 8px 12px; color: #666; }
+#status:empty { display: none; }
+ul { list-style: none; margin: 0; padding: 0; max-height: 460px; overflow-y: auto; }
+li { padding: 8px 12px; border-bottom: 1px solid #f1f1f1; }
+.subject { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta { color: #666; font-size: 12px; }
+.stats { display: flex; gap: 10px; align-items: center; margin-top: 2px; font-size: 12px; }
+.opened { color: #137333; }
+.unopened { color: #8a6100; }
+.untrack { margin-left: auto; font-size: 11px; background: none; border: 0; color: #a50e0e; cursor: pointer; }
+li.email { cursor: pointer; }
+li.email:hover { background: #f8f9fa; }
+.timeline { margin: 6px 0 2px; padding: 6px 8px; background: #f8f9fa; border-radius: 6px; cursor: default; }
+.timeline h4 { margin: 4px 0; font-size: 11px; text-transform: uppercase; color: #666; }
+.timeline ol { margin: 0; padding-left: 18px; }
+.timeline li { padding: 2px 0; border: 0; font-size: 12px; }
+.timeline .url { color: #1a73e8; word-break: break-all; }
+.timeline .when { color: #666; }
+.level { font-weight: 600; }
+.level-engaged { color: #1a73e8; }
+.level-not-opened { color: #8a6100; }
+.bots { color: #999; }
+.bot-event { color: #999; }
+.level-replied { color: #1e8e3e; }
+
+@media (prefers-color-scheme: dark) {
+  body { background: #202124; color: #e8eaed; }
+  header, li { border-color: #3c4043; }
+  li.email:hover { background: #2a2b2e; }
+  .meta, #status, header #summary, .timeline h4, .timeline .when, .bots, .bot-event { color: #9aa0a6; }
+  .timeline { background: #2a2b2e; }
+  .opened, .level-replied { color: #81c995; }
+  .unopened, .level-not-opened { color: #fdd663; }
+  .level-engaged, .timeline .url { color: #8ab4f8; }
+  .untrack { color: #f28b82; }
+  input, select { background: #303134; color: #e8eaed; border: 1px solid #5f6368; }
+}
