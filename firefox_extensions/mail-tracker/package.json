@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "jsdom": "^25.0.0",
-    "web-ext": "^8.0.0",
+    "web-ext": "^10.10.0",
     "wrangler": "^4.0.0"
   }
 }
