@@ -23,6 +23,40 @@ Command-line tools and some apps live in `dev_setup/Brewfile`. Run `brew bundle 
 | Glance (https://tryglance.app) | Face unlock for the Mac |
 | Respite (https://github.com/aymendn/respite) | Menu bar break reminder with posture and blink nudges |
 
+### xdr-boost (extra screen brightness)
+
+It has no Homebrew cask, so build it from source. The checkout pins the commit that was reviewed.
+
+```bash
+dir="$(mktemp -d)"
+git clone https://github.com/levelsio/xdr-boost "$dir"
+git -C "$dir" checkout f1d938d
+make -C "$dir" build
+
+# Wrapped as an app with a bundle ID, so Hidden Bar can keep its icon visible
+app="/Applications/XDR Boost.app"  # macOS 27 hides icons of apps elsewhere
+mkdir -p "$app/Contents/MacOS"
+cp "$dir/.build/xdr-boost" "$app/Contents/MacOS/xdr-boost"
+cat > "$app/Contents/Info.plist" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.xdr-boost</string>
+<key>CFBundleName</key><string>XDR Boost</string>
+<key>CFBundleExecutable</key><string>xdr-boost</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>LSUIElement</key><true/>
+</dict></plist>
+EOF
+codesign --force -s - "$app"
+
+# Places the icon near the clock
+defaults write local.xdr-boost "NSStatusItem Preferred Position Item-0" -float 1
+open "$app"
+```
+
+It starts with the boost off. Press Ctrl+Option+Cmd+V to toggle it. It does not start at login.
+
 ## Productivity and media
 
 | App | Use |
