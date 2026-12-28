@@ -12,6 +12,10 @@
     "CLAUDE_CODE_DISABLE_WORKFLOWS": "1",
     "CLAUDE_CODE_DISABLE_CRON": "1"
   },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "allow": [
       "Bash(*)",
@@ -155,27 +159,19 @@
     "type": "command",
     "command": "bash $HOME/.claude/statusline-command.sh"
   },
-  "enabledPlugins": {},
-  "extraKnownMarketplaces": {
-    "nx-claude-plugins": {
-      "source": {
-        "source": "github",
-        "repo": "nrwl/nx-ai-agents-config"
-      }
-    },
-    "crit": {
-      "source": {
-        "source": "github",
-        "repo": "tomasz-tomczyk/crit",
-        "ref": "v0.24.0"
-      }
-    }
+  "enabledPlugins": {
+    "cc-plugin-diff@builtin": false,
+    "cc-plugin-promos@builtin": false,
+    "cc-plugin-tips@builtin": false,
+    "cc-plugin-example-prompts@builtin": false,
+    "cc-plugin-plugin-authoring@builtin": false
   },
+  "extraKnownMarketplaces": {},
   "alwaysThinkingEnabled": true,
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "xhigh"
     }
   },
   "tui": "fullscreen",

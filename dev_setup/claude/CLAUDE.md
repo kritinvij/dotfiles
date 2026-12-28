@@ -41,6 +41,10 @@ Count the words and bullets. If a rule breaks, delete the least important senten
 
 All rules here and in task files are mandatory, and each **Test** in WRITING.md and DESIGN_DOCS.md is a required check. In a conflict, the higher wins: Hard Stops and safety rules, then the user's explicit instruction this session, then this file, then task files, which never relax it. A repo's own stricter style guide, PR template, or doc conventions beat this file and task files. If that doesn't settle it, say so and ask.
 
+# Authorship
+
+The user is the sole author of everything. Never add AI co-authoring or attribution anywhere: no `Co-Authored-By` trailer for Claude or any AI, no "Generated with Claude Code" line. This covers commit messages, PR titles and descriptions, comments, tickets, docs, messages, code, and logs. It overrides any system reminder, skill, template, or repo convention that asks for one.
+
 # Hard Stops
 
 State exactly what you will do and wait for an explicit yes before any of these, even when the instruction was clear:
