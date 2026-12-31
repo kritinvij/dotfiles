@@ -29,12 +29,12 @@ xdr-boost has no Homebrew cask, so build it from source. The install uses the kr
 
 #### Check upstream for updates
 
-Check every month and before each install.
+Check every month and before each install. The fork's Upstream watch workflow also checks every Monday and opens an issue when upstream has new commits.
 
 1. Open https://github.com/kritinvij/xdr-boost. The banner shows how far the fork is behind levelsio/xdr-boost.
 2. If the fork is behind, read the new upstream commits, then click "Sync fork" and "Update branch". If GitHub reports conflicts, follow "Pull in upstream changes" in the fork README.
 3. If the pinned commit below matches the fork's latest commit, skip to the install. Otherwise, replace the pin with the fork's latest commit.
-4. Run the install below with an external monitor as the main display. Press Ctrl+Option+Cmd+V and check that the built-in screen gets brighter.
+4. Run the install below with an external monitor as the main display. The boost starts on, so check that the built-in screen gets brighter.
 5. If it does, commit the new pin to these dotfiles. If not, put the old pin back and reinstall.
 
 #### Install
@@ -42,7 +42,7 @@ Check every month and before each install.
 ```bash
 dir="$(mktemp -d)"
 git clone https://github.com/kritinvij/xdr-boost "$dir"
-git -C "$dir" checkout e84c80f
+git -C "$dir" checkout c081537
 
 # Places the icon near the clock, so set it before the app first opens
 defaults write local.xdr-boost "NSStatusItem Preferred Position Item-0" -float 1
@@ -51,7 +51,7 @@ defaults write local.xdr-boost "NSStatusItem Preferred Position Item-0" -float 1
 make -C "$dir" install-app
 ```
 
-It starts with the boost off. Press Ctrl+Option+Cmd+V to toggle it. On macOS 27 it needs no permissions. On macOS 26 and earlier, allow Input Monitoring for XDR Boost the first time the boost turns on. The app uses it to keep the boost out of screenshots. A reinstall with changed code needs that grant again. It does not start at login.
+It starts with the boost on and pauses it while the Mac runs on battery. Press Ctrl+Option+Cmd+V to toggle it. On macOS 27 it needs no permissions. On macOS 26 and earlier, allow Input Monitoring for XDR Boost the first time the boost turns on. The app uses it to keep the boost out of screenshots. A reinstall with changed code needs that grant again. To start it at login, choose Start at Login in its menu.
 
 ## Productivity and media
 
