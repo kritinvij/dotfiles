@@ -42,7 +42,7 @@ Check every month and before each install. The fork's Upstream watch workflow al
 ```bash
 dir="$(mktemp -d)"
 git clone https://github.com/kritinvij/xdr-boost "$dir"
-git -C "$dir" checkout c081537
+git -C "$dir" checkout fa6c7ed
 
 # Places the icon near the clock, so set it before the app first opens
 defaults write local.xdr-boost "NSStatusItem Preferred Position Item-0" -float 1
@@ -51,7 +51,7 @@ defaults write local.xdr-boost "NSStatusItem Preferred Position Item-0" -float 1
 make -C "$dir" install-app
 ```
 
-It starts with the boost on and pauses it while the Mac runs on battery. Press Ctrl+Option+Cmd+V to toggle it. On macOS 27 it needs no permissions. On macOS 26 and earlier, allow Input Monitoring for XDR Boost the first time the boost turns on. The app uses it to keep the boost out of screenshots. A reinstall with changed code needs that grant again. To start it at login, choose Start at Login in its menu.
+It starts with the boost on and pauses it while the Mac runs on battery. Press Ctrl+Option+Cmd+V to toggle it. Set the level with the slider in its menu. On macOS 27 it needs no permissions. On macOS 26 and earlier, allow Input Monitoring for XDR Boost the first time the boost turns on. The app uses it to keep the boost out of screenshots. A reinstall with changed code needs that grant again. To start it at login, choose Start at Login in its menu.
 
 ## Productivity and media
 
