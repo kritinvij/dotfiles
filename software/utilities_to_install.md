@@ -42,7 +42,7 @@ Check every month and before each install.
 ```bash
 dir="$(mktemp -d)"
 git clone https://github.com/kritinvij/xdr-boost "$dir"
-git -C "$dir" checkout fd08438
+git -C "$dir" checkout e84c80f
 
 # Places the icon near the clock, so set it before the app first opens
 defaults write local.xdr-boost "NSStatusItem Preferred Position Item-0" -float 1
