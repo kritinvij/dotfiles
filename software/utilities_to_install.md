@@ -42,7 +42,7 @@ Check every month and before each install.
 ```bash
 dir="$(mktemp -d)"
 git clone https://github.com/kritinvij/xdr-boost "$dir"
-git -C "$dir" checkout bc12d1c
+git -C "$dir" checkout fd08438
 
 # Places the icon near the clock, so set it before the app first opens
 defaults write local.xdr-boost "NSStatusItem Preferred Position Item-0" -float 1
@@ -51,7 +51,7 @@ defaults write local.xdr-boost "NSStatusItem Preferred Position Item-0" -float 1
 make -C "$dir" install-app
 ```
 
-It starts with the boost off. Press Ctrl+Option+Cmd+V to toggle it. The first time the boost turns on, allow Input Monitoring for XDR Boost, so the app can keep the boost out of screenshots. A reinstall with changed code needs that grant again. It does not start at login.
+It starts with the boost off. Press Ctrl+Option+Cmd+V to toggle it. On macOS 27 it needs no permissions. On macOS 26 and earlier, allow Input Monitoring for XDR Boost the first time the boost turns on. The app uses it to keep the boost out of screenshots. A reinstall with changed code needs that grant again. It does not start at login.
 
 ## Productivity and media
 
