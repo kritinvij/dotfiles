@@ -233,10 +233,11 @@ defaults write com.apple.WindowManager EnableStandardClickToShowDesktop -bool fa
 # Remove the margins around tiled windows
 defaults write com.apple.WindowManager EnableTiledWindowMargins -bool false
 
-# Keep Spotlight out of build and dependency folders to cut mds CPU use
-find "${HOME}/base" -maxdepth 4 -type d \
-	\( -name node_modules -o -name .gradle -o -name .worktrees \) \
-	-prune -exec touch {}/.metadata_never_index \; 2> /dev/null
+# Keep Spotlight out of build and dependency folders to cut mds CPU use.
+# Spotlight ignores .metadata_never_index files on current macOS (tested
+# 2026-12-31), and its exclusion list can't be scripted. Add node_modules,
+# .gradle and .worktrees folders under ~/base by hand in System Settings >
+# Spotlight > Search Privacy. Folders whose names end in .noindex are skipped.
 
 ###############################################################################
 # Activity Monitor                                                           #
@@ -250,6 +251,14 @@ defaults write com.apple.ActivityMonitor ShowCategory -int 102
 # Sort Activity Monitor results by CPU usage
 defaults write com.apple.ActivityMonitor SortColumn -string "CPUUsage"
 defaults write com.apple.ActivityMonitor SortDirection -int 0
+
+###############################################################################
+# Siri and Shortcuts                                                          #
+###############################################################################
+# Keep siriactionsd (Shortcuts and Siri action indexer) from launching: it
+# spiked CPU and Shortcuts is unused. Takes effect at next login.
+# Undo: launchctl enable "gui/$(id -u)/com.apple.siriactionsd", then log out.
+launchctl disable "gui/$(id -u)/com.apple.siriactionsd"
 
 ###############################################################################
 # Restart affected apps                                                       #
