@@ -8,8 +8,14 @@
     "lint": "web-ext lint --source-dir extension"
   },
   "devDependencies": {
-    "jsdom": "^25.0.0",
-    "web-ext": "^8.0.0",
-    "wrangler": "^4.0.0"
+    "jsdom": "^31.3.0",
+    "web-ext": "^10.10.0",
+    "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "ws": "^8.23.4",
+    "multimatch": {
+      "minimatch": "^11.0.31"
+    }
   }
 }
