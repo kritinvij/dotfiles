@@ -255,10 +255,48 @@ defaults write com.apple.ActivityMonitor SortDirection -int 0
 ###############################################################################
 # Siri and Shortcuts                                                          #
 ###############################################################################
-# Keep siriactionsd (Shortcuts and Siri action indexer) from launching: it
-# spiked CPU and Shortcuts is unused. Takes effect at next login.
-# Undo: launchctl enable "gui/$(id -u)/com.apple.siriactionsd", then log out.
-launchctl disable "gui/$(id -u)/com.apple.siriactionsd"
+# siriactionsd (Shortcuts and Siri action indexer) rebuilds its index for ~40
+# min at full CPU after each login. launchctl disable doesn't stick: macOS
+# drops the override at login while SIP is on (seen 2027-01-02).
+# So push it to background priority (efficiency cores) every 60 seconds.
+# Undo: launchctl bootout "gui/$(id -u)" on this plist, then delete it.
+siri_agent="${HOME}/Library/LaunchAgents/com.krvij.siriactionsd-background.plist"
+cat > "${siri_agent}" << 'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.krvij.siriactionsd-background</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>for p in $(/usr/bin/pgrep -x siriactionsd); do /usr/sbin/taskpolicy -b -p "$p"; done; exit 0</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>60</integer>
+	<key>ProcessType</key>
+	<string>Background</string>
+</dict>
+</plist>
+PLIST
+launchctl bootout "gui/$(id -u)" "${siri_agent}" 2> /dev/null
+launchctl bootstrap "gui/$(id -u)" "${siri_agent}"
+
+# Leave Shortcuts out of Spotlight results, which read the same action index.
+# Testing whether this stops the rebuild (2027-01-02).
+spotlight_rules=()
+while IFS= read -r rule; do
+	[ "${rule}" = "com.apple.shortcuts" ] || spotlight_rules+=("${rule}")
+done < <(defaults export com.apple.Spotlight - |
+	plutil -extract EnabledPreferenceRules xml1 -o - - 2> /dev/null |
+	sed -n 's:.*<string>\(.*\)</string>.*:\1:p')
+if [ "${#spotlight_rules[@]}" -gt 0 ]; then
+	defaults write com.apple.Spotlight EnabledPreferenceRules -array "${spotlight_rules[@]}"
+fi
 
 ###############################################################################
 # Restart affected apps                                                       #
